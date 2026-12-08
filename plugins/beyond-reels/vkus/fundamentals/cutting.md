@@ -8,7 +8,8 @@ Každé pravidlo má důvod a kontrolu. Značka **[revize]** = ověřeno v reviz
 
 1. **Hrana střihu jde vždy do ticha podle průběhu hlasitosti, nikdy podle časů z whisperu ani zarovnání.** Platí pro začátek a konec kusu i pro zkracování pauz uvnitř věty. [revize]
    - Proč: whisper i forced aligner se trefí o desítky ms vedle a useknutá slova jsou slyšet.
-   - Kontrola: `$PY $BR_PROSTOR/tools/kontrola_strihu.py ZDROJ kusy.json` po každém střihu, opakovat, dokud nehlásí 0. Navrhne nejtišší místo.
+   - Kontrola: `$PY $BR_PROSTOR/tools/kontrola_strihu.py ZPRACOVANY_HLAS kusy.json` po každém střihu, opakovat, dokud nehlásí 0. Navrhne nejtišší místo.
+   - Kontroluje se na **zpracovaném hlasu celé nahrávky** (studio_hlas na celém zdroji před střihem), ne na syrové stopě. Hrana musí ležet skoro na šumovém dně: doznění 20 dB pod řečí je po zpracování pořád slyšet. [revize, greg-auto 9. 12.]
 2. **Konec věty = konec posledního slova + 0,18 s.** [revize]
    - Proč: doznění poslední slabiky je tišší než řeč a whisper ho do slova nepočítá.
 3. **Slova, která splývají bez mezery, se nedělí.** Když je potřeba zkrátit, vypadne jiná věta. [revize]
@@ -36,6 +37,8 @@ Každé pravidlo má důvod a kontrolu. Značka **[revize]** = ověřeno v reviz
 9. **Obsah se nezkracuje vystřiháním vět, délka se řeší už při psaní scénáře.** Citace vždy celé. [revize]
    - Proč: vystřižené věty rozbily smysl (Heaton v12, vrácení všeho zpátky).
 10. **Mluvčí je vidět jen tam, kde kouká do kamery.** Čtení z telefonu nebo uhnutí pohledem zakrýt B-rollem nebo grafikou, ani na pár snímků ho nenechat. [revize]
+    - Měřit, ne odhadovat z pár snímků: `$PY $BR_PROSTOR/tools/kontrola_pohledu.py assets/media/aroll.mp4 zdroj/pohled` najde odvrácenou hlavu
+      a vyrobí mřížky výřezů očí po 0,5 s. Ty posoudí agent `overovac` (uhnutí jen očima natočení hlavy nepozná). [revize, greg-auto 9. 12.]
 
 ## Rytmus
 

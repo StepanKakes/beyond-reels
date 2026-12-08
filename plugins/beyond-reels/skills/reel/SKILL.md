@@ -42,11 +42,14 @@ a sdíleným jádrem kitů, `tools/jadro.sh --stav` ukáže verze). Brief ulož 
 
 1. Přepis jen z úseků s řečí (`vkus/fundamentals/transcription.md`): `whisper-cli -m $BR_WHISPER -l <jazyk videa, výchozí cs> -ml 1 -ojf -f zdroj/zvuk.wav` (zvuk z videa jako 16 kHz mono). Whisper komolí jména, ověř je z briefu.
 2. Scénář: vyber nejlepší pokusy, ticho a přemýšlení pryč. Délku řeš výběrem, nikdy vystřižením vět ze středu myšlenky. Citace celé.
-3. Střih: `zdroj/kusy.json` = [{od, do, zdroj}] v sekundách zdroje. Hrany na celé snímky zdroje (25 fps) do nejtiššího místa,
-   pak `$PY $BR_PROSTOR/tools/kontrola_strihu.py ZDROJ zdroj/kusy.json`, opakuj, dokud nehlásí 0 podezřelých hran.
-   Úseky, kde se mluvčí nedívá do kamery, si poznač (pokryjí se B-rollem nebo grafikou).
-4. Obraz `assets/media/aroll.mp4` (reel 1920x1440, YouTube 1920x1080 nebo 4:3 zdroj ořezaný v kompozici `object-fit: cover`; fps 30 až po spojení) a čistá stopa `zdroj/hlas_raw.wav` (PCM přímo ze zdroje, bez filtrů).
-5. Hlas: `$PY $BR_PROSTOR/tools/studio-hlas/studio_hlas.py zdroj/hlas_raw.wav zdroj/hlas_studio.wav` (s ozvěnou místnosti `--podcast`).
+3. Hlas celé nahrávky zpracuj HNED, před střihem (`vkus/fundamentals/audio.md`): čistá stopa celého zdroje `zdroj/zdroj_hlas48.wav`
+   (PCM přímo ze zdroje, 48 kHz mono, bez filtrů), pak `$PY $BR_PROSTOR/tools/studio-hlas/studio_hlas.py zdroj/zdroj_hlas48.wav zdroj/zdroj_studio.wav`
+   (s ozvěnou místnosti `--podcast`).
+4. Střih: `zdroj/kusy.json` = [{od, do, zdroj}] v sekundách zdroje. Hrany na celé snímky zdroje do nejtiššího místa,
+   pak `$PY $BR_PROSTOR/tools/kontrola_strihu.py zdroj/zdroj_studio.wav zdroj/kusy.json` (na zpracovaném hlasu, ne syrovém), opakuj, dokud nehlásí 0 podezřelých hran.
+   Pohled do kamery změř, neodhaduj (`kontrola_pohledu.py`, viz `vkus/fundamentals/cutting.md` bod 10): úseky mimo kameru se pokryjí B-rollem nebo grafikou.
+5. Z kusů vyřízni obraz `assets/media/aroll.mp4` (reel 1920x1440, YouTube 1920x1080 nebo 4:3 zdroj ořezaný v kompozici `object-fit: cover`; fps 30 až po spojení)
+   a hlas `zdroj/hlas_studio.wav` ze `zdroj_studio.wav` (stejné hrany, žádné další zpracování).
 6. Časy slov: oprav text (čísla jako číslice) a `$PY $BR_PROSTOR/tools/zarovnej.py zdroj/hlas_studio.wav zdroj/text.txt zdroj/slova.json`,
    pak `assets/media/slova_REEL.json` = `{"slova": [{"w","t","e"}], "delka": D}`. Po přestavbě ověř whisperem, že žádné slovo není useknuté.
 
