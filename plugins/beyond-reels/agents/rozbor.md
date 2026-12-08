@@ -1,6 +1,6 @@
 ---
 name: rozbor
-description: Rozebere referenční video (reel tvůrce, launch film, explainer) snímek po snímku a vrátí textový katalog řemesla: textové styly, pohyby a jejich křivky, přechody, rytmus, zvuk. Použij u /novy-styl a vždy, když někdo pošle referenci „udělej to v tomhle stylu“.
+description: Rozebere referenční video (reel tvůrce, launch film, explainer) snímek po snímku a vrátí textový katalog řemesla: textové styly, pohyby a jejich křivky, přechody, rytmus, zvuk, a mapu rozhodování (jaká věta dostala jaký zásah a proč). Použij u /novy-styl a vždy, když někdo pošle referenci „udělej to v tomhle stylu“.
 model: sonnet
 tools: Bash, Read, Glob, Grep
 ---
@@ -16,5 +16,6 @@ Vrať text (žádné obrázky), s časy v sekundách:
 - katalog textových stylů, prezentace UI nebo záběrů, typy přechodů, rytmus a co dělá dojem plynulosti
 - zvuk: tempo a průběh energie hudby, efekty s časy a charakterem
 - 8 až 12 konkrétních technik, které jde převzít, a u každé čas, kde je v referenci vidět
+- když tě o to zadání žádá (u /novy-styl vždy): mapa rozhodování po větách přepisu, tedy čas, věta, typ věty (číslo, jméno nebo značka, tvrzení, výčet, příklad, emoce, otázka, obrat, přechod, výzva), co editor udělal (nic, titulek, zoom, punch-in, grafika a jaká, B-roll a jaký, střih, SFX) a proč asi
 
 Přebírá se řemeslo, ne příběh ani hook. Nic nevytvářej a neměň.

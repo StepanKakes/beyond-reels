@@ -1,61 +1,85 @@
 ---
 name: novy-styl
-description: Naučí tě vlastní styl reelů z odkazů na videa tvůrce (Instagram, YouTube, TikTok). Stáhne a přepíše reely, rozebere je snímek po snímku, sepíše gramatiku stylu, postaví kit komponent na sdíleném jádře, ukázku na tvém záběru k revizi a nový skill styl-<jmeno>, který přežije aktualizaci pluginu. Použij, když někdo napíše /novy-styl, "nauč se styl", "chci reely jako <tvůrce>", "přidej styl", nebo pošle několik odkazů na reely jednoho tvůrce.
+description: Naučí tě vlastní styl reelů z 2 až 5 videí tvůrce (Instagram, YouTube, TikTok). Nejen co tvůrce dělá, ale proč a kdy: změří vzhled a pohyb, sestaví mapu rozhodování (jaká věta dostane jakou grafiku, střih, zoom), oddělí styl od obsahu a ověří pochopení testem předpovědi na videu, které neviděl. Postaví kit komponent na sdíleném jádře, ukázku na tvém záběru a nový skill styl-<jmeno>, který přežije aktualizaci pluginu. Použij, když někdo napíše /novy-styl, "nauč se styl", "chci reely jako <tvůrce>", "přidej styl", nebo pošle několik odkazů na reely jednoho tvůrce.
 ---
 
-# /novy-styl: z odkazů na reely k novému stylu
+# /novy-styl: naučit se styl, ne opsat video
+
+Cíl: pochopit styl tak, aby šel použít na úplně jiný obsah. Ne opsat konkrétní video (Hamlet slovo od slova), ale umět předpovědět,
+co by tvůrce udělal s textem, který nikdy neviděl (psát jako Shakespeare). Styl má tři vrstvy: **vzhled** (barvy, písma, kompozice),
+**pohyb** (křivky, tempo, přechody, rytmus) a **rozhodování** (kdy a proč co použije). OpusClip a podobné nástroje mají jen první dvě,
+proto vypadají jako šablona.
 
 Každý příkaz v Bash začni `source ~/.config/beyond-reels/env.sh &&` (chybí-li nebo v něm není `BR_STYLY`, `zsh <plugin>/scripts/setup.sh`).
-Před návrhy přečti `$BR_PLUGIN/vkus/pravidla.md`, `$BR_MOJE/vkus.md` a `$BR_MOJE/znacka.json`: z cizího stylu bereme řemeslo (rytmus, kompozici, pohyb), ne věci, které máme zakázané, a nikdy cizí obsah, záběry ani logo. Styl musí zůstat vlastní verzí, ne kopií konkrétního videa.
+Přečti `$BR_PLUGIN/vkus/fundamentals/` (technická správnost platí i pro nový styl). Z cizího stylu se nikdy nebere obsah, záběry ani logo.
 Vlastní styl patří do `$BR_STYLY/<jmeno>-styl` a `~/.claude/skills/styl-<jmeno>`, nikdy do složky pluginu: ta se při aktualizaci přepíše.
-Vzory hotových stylů: `$BR_PROSTOR/lumitris-styl/v2` (nejnovější postup s plány), `caspar-styl` a `soowei-styl` (kit na jádře, 16:9), `noske-styl`, `matt-gray-styl`, `nathan-styl`, rozbory v `$BR_INSPIRACE/<jmeno>/_rozbor`.
+Vzory hotových stylů: `$BR_PROSTOR/lumitris-styl/v2`, `caspar-styl` a `soowei-styl` (kit na jádře, 16:9), `noske-styl`, `matt-gray-styl`, `nathan-styl`, rozbory v `$BR_INSPIRACE/<jmeno>/_rozbor`.
 
 ## 1. Zadání
 
-Zeptej se (AskUserQuestion a volný text): jméno tvůrce a krátký název stylu (bez diakritiky, např. `nathan`), 3 až 6 odkazů na reely,
-co přesně se na nich líbí (střih, typografie, B-rolly, zvuk), na jaký typ reelů to má sloužit, formát (výchozí 4:3 1920x1440 30 fps, YouTube 16:9 1920x1080 podle vzoru `soowei-styl`). Jde naučit i jen úsek videa
-(třeba intro YouTube videa): stáhni jen ten kus `yt-dlp --download-sections "*0-30"` do `_raw/<id>/video.mp4` a pak `stahni.sh`, video už nestahuje znovu.
+Zeptej se (AskUserQuestion a volný text): jméno tvůrce a krátký název stylu (bez diakritiky, např. `nathan`), **2 až 5 odkazů**
+(ideálně na různá témata, ať jde oddělit styl od obsahu), co se na nich líbí, formát (výchozí 4:3 1920x1440 30 fps, YouTube 16:9 1920x1080).
+Jde naučit i jen úsek videa (třeba intro): `yt-dlp --download-sections "*0-30"` do `_raw/<id>/video.mp4` a pak `stahni.sh`.
 
 ## 2. Stáhnout a přepsat
 
 `IG_VIDEA=$BR_INSPIRACE/<jmeno>/_raw bash $BR_PLUGIN/scripts/stahni.sh "<odkaz>"` pro každý odkaz (video, info.json, přepis se
 časy, mřížka snímků). Delší video s timeoutem 600000 ms. Přepisy shrň do `$BR_INSPIRACE/<jmeno>/PREPISY.md`.
+Při 3 a více videích jedno odlož stranou na test v kroku 5 a do kroků 3 a 4 ho nepouštěj. Při 2 videích se test dělá křížem.
 
-## 3. Rozbor po snímcích (agenti, levnější model, souběžně po videích)
-
-Na každé video jeden agent `beyond-reels:rozbor` (Sonnet), všechny najednou na pozadí. Začínají od `souhrn.txt` a `strihy.jpg`,
-které vyrobil `stahni.sh` (střihy, tempo, text v obraze přes Apple Vision), a teprve pak jdou na snímky.
+## 3. Rozbor po videích (agenti `beyond-reels:rozbor`, souběžně na pozadí)
 
 Každý agent pro jedno video zapíše do `$BR_INSPIRACE/<jmeno>/_rozbor/<id>/`:
-- `SHOTLOG.md`: každý záběr s časem od do (snímky), co je v obraze, kompozice, typografie (písmo, velikost jako % výšky, barva),
-  nástup a odchod (kolik snímků, křivka, směr), přechod do dalšího záběru, zvuk (SFX, hudba, ticho).
-- `ROZBOR.md`: rytmus (délky záběrů, medián, rozptyl), podíl A-rollu, B-rollu a grafiky, opakující se zařízení (devices) s ID a snímky,
-  titulky, barvy (vzorkované hex), zvuk.
-Snímky vybírat ffmpegem (`select` po snímcích), měřit čísla, ne odhadovat. Do hlavního kontextu jen souhrn.
+- `SHOTLOG.md`: každý záběr s časem od do (snímky), co je v obraze, kompozice, typografie (písmo, velikost v % výšky, barva),
+  nástup a odchod (snímky, křivka, směr), přechod, zvuk (SFX, hudba, ticho).
+- `ROZBOR.md`: rytmus (délky záběrů, medián, rozptyl), podíl A-rollu, B-rollu a grafiky, opakující se zařízení s ID, barvy (vzorkované hex), zvuk.
+- `MAPA.md` **(rozhodování)**: tabulka po větách přepisu: čas, věta, **typ věty** (číslo, jméno nebo značka, tvrzení, výčet, příklad,
+  emoce, otázka, obrat, přechod, výzva), **co editor udělal** (nic, titulek, zoom, punch-in, grafika a jaká, B-roll a jaký, střih, SFX)
+  a **proč asi** (jednou větou: co tím divák má pochopit nebo cítit).
+Snímky vybírat ffmpegem, měřit čísla, ne odhadovat. Do hlavního kontextu jen souhrn.
 
-## 4. Gramatika stylu
+## 4. Gramatika stylu (`$BR_INSPIRACE/<jmeno>/_rozbor/STYL.md`)
 
-`$BR_INSPIRACE/<jmeno>/_rozbor/STYL.md`: konstanty (co je v každém videu stejné) a variace, slovník zařízení s ID, měřené hodnoty,
-jak editor přemýšlí (proč tam co je), a **naši verzi**: barvy a písma ze `$BR_MOJE/znacka.json` (když není, výchozí #F4F2EE, #111, #FF0E00, Helvetica Neue Bold,
-Instrument Serif rovný), pravidla z `pravidla.md` a `vkus.md`. Co ze stylu nepřebíráme a proč. Ukaž shrnutí a nech schválit.
+Sloučí rozbory všech videí kromě odloženého:
+1. **Styl vs obsah**: co se opakuje napříč videi, je styl. Co je jen v jednom videu, je obsah toho videa a nepřebírá se
+   (nebo je označené jako nejisté).
+2. **Vzhled** (změřené tokeny): barvy, písma (rozpoznané, nebo nejbližší dostupné), velikosti, kompozice a mřížka, titulky.
+3. **Pohyb**: křivky a délky nástupů a odchodů, přechody, zoomy, rytmus střihu, zvuk a jeho vazba na obraz.
+4. **Rozhodování**: pravidla z map s četností, třeba „číslo dostane velké počítadlo (7 z 9)“, „jméno osoby fotka se štítkem (5 z 5)“,
+   „po 2 až 3 grafikách nechá mluvčího čistého aspoň 3 s“, „tvrzení bez čísla nedostane nic“. K tomu hustota (grafika za kolik sekund)
+   a **principy**: proč to tak dělá, co chce, aby divák cítil. Principy musí vysvětlit pravidla, ne je opakovat.
+5. **Co tvůrce nikdy nedělá** (jen to, co jde doložit ze všech videí).
 
-## 5. Kit na sdíleném jádře
+Styl se učí věrně. Barvy a písma klienta se přes něj kladou zvlášť (`$BR_MOJE/znacka.json`, `novy_reel.sh`), do gramatiky se nemíchají.
+
+## 5. Test pochopení (předpověď)
+
+Agent, který zná jen `STYL.md` (ne rozbory), dostane přepis odloženého videa a předpoví po větách, co by tvůrce udělal
+(stejné sloupce jako `MAPA.md`). Pak se předpověď porovná s rozborem skutečného videa (při 2 videích: naučit z jednoho, předpovědět
+druhé, a obráceně). Zapiš do `STYL.md`:
+- **shoda** v procentech zvlášť pro „kde se něco děje“ (věta dostane grafiku, zoom nebo střih, ano a ne) a pro „co to je“ (typ zásahu),
+- kde se předpověď spletla a proč.
+Pod 70 % u „kde se něco děje“ doplň pravidla nebo principy podle chyb a test zopakuj (nejvýš dvakrát). Výsledek ukaž uživateli jedním odstavcem.
+
+## 6. Kit na sdíleném jádře
 
 Projekt `$BR_STYLY/<jmeno>-styl/` (struktura jako `$BR_PROSTOR/nathan-styl`: `js/<jmeno>-kit.js`, `<jmeno>-kit.css`, `src/`, `build.mjs`, `vendor/`):
 - jádro přes `zsh $BR_PROSTOR/tools/jadro.sh $BR_STYLY/<jmeno>-styl` a kit nad ním (`window.<ZKRATKA>`), pohyb přes `MK.tw` a `MK.KRIVKY`,
-  výchozí hodnoty komponent = změřený originál, téma přes CSS proměnné
-- každá komponenta s komentářem: co dělá, odkud je (ID zařízení, snímky), parametry, pasti
-- ukázkový showcase `src/komponenty.html` se všemi komponentami za sebou ve 4:3 (pro knihovnu)
+  výchozí hodnoty komponent = změřený originál, téma přes CSS proměnné (ať jde položit značka klienta)
+- každá komponenta s komentářem: co dělá, kdy ji styl použije (odkaz na pravidlo z `STYL.md`), parametry, pasti
+- showcase `src/komponenty.html` se všemi komponentami za sebou (pro knihovnu)
 
-## 6. Ukázka a revize
+## 7. Ukázka
 
-1. Ukázkový reel 15 až 30 s na záběru uživatele (zeptej se na video) (brief jako u `/reel`, zvuk standardem `tools/mix.py`), storyboard, render.
+1. Ukázkový reel 15 až 30 s na záběru uživatele (zeptej se na video) jedním průchodem podle skillu `reel` s novým stylem.
+   Obsah musí být jiný než u tvůrce, právě tím se ověří, že styl jde přenést.
 2. Nahrát na revizní stránku (skill `revize`) ukázku i showcase. Komponenty vyříznout do knihovny (`tools/knihovna/klipy.py`,
-   kolekce `komponenty` se stylem `<jmeno>`, stav `k_revizi`), aby šly schvalovat a komentovat.
-3. Opravy podle komentářů, verdikty přes `revize set verdikty/...`.
+   kolekce `komponenty` se stylem `<jmeno>`). Tady se styl teprve definuje, proto komentáře uživatele vítáme.
+3. Opravy podle komentářů zapiš do gramatiky, ne jen do ukázky.
 
-## 7. Nový skill
+## 8. Nový skill
 
-Vytvoř `~/.claude/skills/styl-<jmeno>/SKILL.md` podle vzoru `$BR_PLUGIN/skills/styl-nathan` (kdy ho použít, projekt a kit, gramatika v kostce,
-komponenty a API, postup, zákazy) a `reference/` s podrobnostmi. Ve skillu odkazuj na kit přes `$BR_STYLY/<jmeno>-styl`.
+Vytvoř `~/.claude/skills/styl-<jmeno>/SKILL.md` podle vzoru `$BR_PLUGIN/skills/styl-nathan`: kdy ho použít, projekt a kit,
+**rozhodovací pravidla a principy** (jádro skillu), vzhled a pohyb v kostce, komponenty a API, co styl nedělá, výsledek testu
+pochopení. Podrobnosti do `reference/` (celé `STYL.md`). Ve skillu odkazuj na kit přes `$BR_STYLY/<jmeno>-styl`.
 `novy_reel.sh` vezme jakýkoli `$BR_STYLY/<jmeno>-styl` sám a `/beyond-reels:reel` ho nabídne. Po restartu Claude Code je skill k dispozici.
