@@ -8,7 +8,7 @@ Pravidla mají tři vrstvy:
 2. **Výchozí hodnoty** (tenhle soubor): náš standard, dokud styl nebo klient neřekne jinak. Postupně se rozpouští do fundamentals a stylů.
 3. **Styl** (`skills/styl-*`): jak přesně to vypadá, písmo, barvy, titulky, křivky, filtry s čísly, zvuky.
 
-Hotová témata ve fundamentals: `cutting.md` (střih, pauzy, přeřeky, sync, rytmus), `transcription.md` (přepis), `captions.md` (titulky), `motion.md` (pohyb, zoom bez poskakování), `effects.md` (efekty a filtry). Efekty obecně zakázané nejsou, co styl nepoužívá, je ve stylu.
+Hotová témata ve fundamentals: `cutting.md` (střih, pauzy, přeřeky, sync, rytmus), `transcription.md` (přepis), `captions.md` (titulky), `motion.md` (pohyb, zoom bez poskakování), `effects.md` (efekty a filtry), `audio.md` (zvuk). Efekty obecně zakázané nejsou, co styl nepoužívá, je ve stylu.
 
 ## Originalita a knihovna
 - Naše komponenty v knihovně jsou inspirace, ne stavebnice. Schválená = připravená k použití, ne povinná. Neschválené nejsou zakázané.
@@ -53,7 +53,7 @@ Co platí vždy, je ve `fundamentals/captions.md`. Tady výchozí vzhled.
 
 ## Zvuk
 Střih je ve `fundamentals/cutting.md`.
-- Hlas: jen čistá stopa z kamery bez filtrů, `studio_hlas.py` ve výchozím režimu (s ozvěnou `--podcast`), intro a tělo jedním během.
+- Hlas: `studio_hlas.py` ve výchozím režimu (s ozvěnou `--podcast`). Postup zpracování ve `fundamentals/audio.md`.
 - Mix `$BR_PROSTOR/tools/mix.py`: hlas -5,5 dB, hudba -24 dB RMS se sidechainem -6 dB, citace v originále, -14 LUFS, -1,5 dBTP.
 - SFX jen z `$BR_PROSTOR/sfx/zaklad`, vždy navázané na změnu v obraze (naskočí, dosedne, změní se, přesune), hluboké, ne cinkavé. Kliky na slova vypisovaná po jednom, závěrka na záběry a karty (ne na každý střih), švih na přesun. Nikdy klik3 ani dřevěný ťuk. Titulek naskočený najednou bez zvuku.
 - Nikdy nepřehrávat zvuk nahlas na Macu (afplay, say).
