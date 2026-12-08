@@ -31,8 +31,12 @@ Test: stejná scéna (obří slovo, titulek, čára 2 px, fotka), zoom 1 až 1,1
 
 4. **Zoom a pohyb vždy přes `transform`, nikdy přes velikost písma, rozměry nebo pozici.** Přes rozložení text cuká o 1,5 px a tenké čáry blikají. [měřeno]
 5. **Text při zoomu poskakuje proto, že ho prohlížeč v každém snímku vykreslí znovu a přichytí na pixely.** Cuknutí bez opatření je skoro 1 px, to je vidět. [měřeno]
-6. **Nejlepší výsledek dává render ve 2x hustotě**: 4x menší poskakování textu a plná ostrost. Render byl v testu o 27 % delší, u těžkých scén víc. Použít u finálního renderu videa, kde se zoomuje text. [měřeno]
-7. **Rychlá náhrada je `will-change: transform` na zoomovaném obalu**: poskakování 4x menší, ale prohlížeč vykreslí vrstvu jednou a pak ji jen zvětšuje, takže na konci zoomu dovnitř je text o 13 % měkčí. Při zoomu ven skoro beze ztráty (4 %). Na pomalé zoomy ven ideální, na velký zoom dovnitř raději 2x hustota. [měřeno]
+6. **Finální render jde vždy ve 2x hustotě přes `$BR_PROSTOR/tools/render2x.sh <projekt> <výstup.mp4>`.** [dohoda, měřeno]
+   - Nástroj vyrenderuje hlavní kompozici ve dvojnásobném rozměru (`transform: scale(2)`, funguje pro každý formát včetně 4:3, které `hf render --resolution` neumí) a zmenší ji zpátky.
+   - Na hotovém mp4 změřeno: obří slovo cuká 0,27 px místo 0,98 px, titulek 0,50 místo 0,98, ostrost plná. Render trval v testu asi 1,7x déle.
+   - Náhledy k revizi můžou jít obyčejně, 2x až finál.
+   - Pozor: plátna (canvas, WebGL shadery) kreslí ve svém rozměru a ve 2x se jen zvětší. Kde na nich záleží, musí kreslit ve 2x samy.
+7. **Rychlá náhrada je `will-change: transform` na zoomovaném obalu**: poskakování 4x menší, ale prohlížeč vykreslí vrstvu jednou a pak ji jen zvětšuje, takže na konci zoomu dovnitř je text o 13 % měkčí. Při zoomu ven skoro beze ztráty (4 %). Na pomalé zoomy ven ideální, u finálu ho nahradí 2x render. [měřeno]
 8. **Nepomáhá**: GSAP `force3D`, trik s nepatrnou rotací, obsah ve dvojnásobné velikosti zmenšený zpátky. Nepoužívat. [měřeno]
 
 ## Určitost
