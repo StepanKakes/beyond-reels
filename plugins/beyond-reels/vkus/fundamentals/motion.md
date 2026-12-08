@@ -22,7 +22,7 @@ Test: stejná scéna (obří slovo, titulek, čára 2 px, fotka), zoom 1 až 1,1
 | Varianta | Text: odchylka / cuknutí (px) | Ostrost na konci |
 |---|---|---|
 | obyčejný `transform: scale` | 0,30 / 0,92 | 100 % |
-| `will-change: transform` | 0,08 / 0,30 | 87 % při zoomu dovnitř, 96 % ven |
+| `will-change: transform` | 0,08 / 0,30 | 92 % při zoomu dovnitř, 96 % ven |
 | render ve 2x hustotě (`--resolution` 4k, pak zmenšit) | 0,07 / 0,13 (titulek 0,17 / 0,46) | 99 % |
 | zoom přes velikost písma a rozměry (layout) | 0,58 / 1,56, čára bliká o 16 % | 100 % |
 | GSAP `force3D` true nebo false | stejné jako obyčejný | 100 % |
@@ -30,13 +30,11 @@ Test: stejná scéna (obří slovo, titulek, čára 2 px, fotka), zoom 1 až 1,1
 | obsah ve 2x velikosti zmenšený na polovinu | horší než obyčejný | 100 % |
 
 4. **Zoom a pohyb vždy přes `transform`, nikdy přes velikost písma, rozměry nebo pozici.** Přes rozložení text cuká o 1,5 px a tenké čáry blikají. [měřeno]
-5. **Text při zoomu poskakuje proto, že ho prohlížeč v každém snímku vykreslí znovu a přichytí na pixely.** Cuknutí bez opatření je skoro 1 px, to je vidět. [měřeno]
-6. **Finální render jde vždy ve 2x hustotě přes `$BR_PROSTOR/tools/render2x.sh <projekt> <výstup.mp4>`.** [dohoda, měřeno]
-   - Nástroj vyrenderuje hlavní kompozici ve dvojnásobném rozměru (`transform: scale(2)`, funguje pro každý formát včetně 4:3, které `hf render --resolution` neumí) a zmenší ji zpátky.
-   - Na hotovém mp4 změřeno: obří slovo cuká 0,27 px místo 0,98 px, titulek 0,50 místo 0,98, ostrost plná. Render trval v testu asi 1,7x déle.
-   - Náhledy k revizi můžou jít obyčejně, 2x až finál.
-   - Pozor: plátna (canvas, WebGL shadery) kreslí ve svém rozměru a ve 2x se jen zvětší. Kde na nich záleží, musí kreslit ve 2x samy.
-7. **Rychlá náhrada je `will-change: transform` na zoomovaném obalu**: poskakování 4x menší, ale prohlížeč vykreslí vrstvu jednou a pak ji jen zvětšuje, takže na konci zoomu dovnitř je text o 13 % měkčí. Při zoomu ven skoro beze ztráty (4 %). Na pomalé zoomy ven ideální, u finálu ho nahradí 2x render. [měřeno]
+5. **Příčina: prohlížeč vykresluje text v každém snímku znovu a polohu písmen přichytí na pixelovou mřížku.** Při plynulé změně měřítka tak písmena přeskakují skoro o 1 px. Obrázky, video a čáry tímhle netrpí (fotka 0,19 px), jde jen o text, který je uvnitř zoomované nebo posouvané skupiny. Titulky mimo zoom ani zoom samotného A-rollu se to netýká. [měřeno]
+6. **Skupina, která zoomuje nebo pomalu posouvá text, dostane `will-change: transform`.** Prohlížeč ji vykreslí jednou jako obrázek a pak ji jen zvětšuje, takže poskakování je 4x menší a render se nezpomalí. Cena: text je uprostřed a na konci zoomu dovnitř asi o 8 % měkčí, u zoomu ven skoro nic. Platí jen pro ten prvek, nic jiného v kompozici neovlivní. [měřeno]
+   - Pozor: `will-change` založí nový stohovací kontext, takže potomci s `mix-blend-mode` nebo `z-index` mimo skupinu se můžou chovat jinak. Zkontroluj snímek.
+   - Trik s prvním vykreslením ve větším měřítku nepomáhá, HyperFrames vykresluje od začátku časové osy. [měřeno]
+7. **2x render** (`$BR_PROSTOR/tools/render2x.sh <projekt> <výstup.mp4>`) je nejčistší (poskakování i ostrost nejlepší), ale render je asi 1,7x delší a plátna a WebGL shadery se ve 2x jen zvětší. Jen na výslovné přání u záběru, kde je velký pomalý zoom textu hlavní věcí. Výchozí render zůstává obyčejný. [měřeno]
 8. **Nepomáhá**: GSAP `force3D`, trik s nepatrnou rotací, obsah ve dvojnásobné velikosti zmenšený zpátky. Nepoužívat. [měřeno]
 
 ## Určitost

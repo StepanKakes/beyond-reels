@@ -90,7 +90,7 @@ a nahraj ho na revizní stránku (skill `revize`, pole `storyboard`, odkaz http:
    titulky čitelné, ne přes obličej, ne tmavé přes tmavou plochu; nic přes obličej; text nepřekrývá text; značky logem;
    mluvčí jen při pohledu do kamery; žádný zakázaný prvek z `pravidla.md`; každá scéna má nosič.
 2. Titulky: každé slovo mimo `BEZ` je v titulku a žádný titulek není kratší než 13 sn. (konzole hlásí kratší).
-3. Render: náhled k revizi `hf render . --output renders/<nazev>-v<N>.mp4 --workers 3`, finál po schválení `zsh $BR_PROSTOR/tools/render2x.sh . renders/<nazev>-final.mp4 --workers 3` (2x hustota, text při zoomu neposkakuje). Jen plná kvalita. Při renderu úseku nastav délku kompozice
+3. Render: `hf render . --output renders/<nazev>-v<N>.mp4 --workers 3`, jen plná kvalita. Skupiny, které zoomují nebo posouvají text, mají `will-change: transform` (vkus/fundamentals/motion.md). Při renderu úseku nastav délku kompozice
    a `HF_VIDEO_COVERAGE_THRESHOLD=0`.
 4. Zvuk do videa: render ztratí asi 0,7 dB, proto nakonec vlož přesný mix
    `ffmpeg -i renders/<nazev>-v<N>.mp4 -i assets/media/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart renders/<nazev>-v<N>-final.mp4`
