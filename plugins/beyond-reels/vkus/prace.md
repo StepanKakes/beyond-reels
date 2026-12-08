@@ -47,5 +47,5 @@ Výsledek agenta je jeho názor, ne příkaz: ověř, co je podezřelé, a rozho
 - Po uzavření tématu doporuč nové sezení nebo `/compact`, hlavně když je v kontextu hodně obrázků.
 
 ## Výroba
-- Revizní stránka u každého renderu, scény kotvené na slova, storyboard ke schválení před renderem, rychlé náhledy jen změněného úseku.
+- Jeden průchod bez schvalování (skill `reel`), scény kotvené na slova, interní kontrola klíčových snímků před renderem, rychlé náhledy jen změněného úseku. Revizní stránka jen pro případné opravy.
 - Render jen v plné kvalitě, žádné mobilní náhledy.

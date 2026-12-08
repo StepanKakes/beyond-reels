@@ -61,11 +61,11 @@ Build: `node build.mjs <nazev>` (src/<nazev>.html > index.html, `/*SLOVA*/` a `{
    sestavy pod bradou od y 0,78, slova kolem hlavy v pásech do x 0,33 a od 0,66, schody od x 0,02 velikostí 0,04.
 3. Slovo za hlavou: masky `$PY $BR_PROSTOR/tools/maska_za_osobou.py`, slovo vysoko (y 0,15, výška 0,2), ať prostřední písmena nezmizí za hlavou.
 4. Zvuk `tools/mix.py`: klik na slova vypisovaná po jednom, sub na červenou kartu a obří slovo, závěrka na okno, švih na přesun.
-5. Storyboard ke schválení, render, `kontrola_renderu.py`, agent `overovac`, revizní stránka.
+5. Kontrola klíčových snímků agentem `overovac`, render, `kontrola_renderu.py`, hotové video (postup ve skillu `reel`).
 
 ## Zákazy (navíc k pravidlům)
 
 - Žádný sprint plnými záběry pod 1,7 s, žádný černobílý grade, bílé prolnutí ani šedý průsvitný nástup (C14), žádná logo karta na konci (C16).
-- Text ve 3D na okně nebo podlaze (C6) jen na B-rollu se statickou kamerou a po schválení.
+- Text ve 3D na okně nebo podlaze (C6) jen na B-rollu se statickou kamerou.
 - Bílé titulky ani bílé sestavy přes Timovo bílé triko: přes triko `tma` (tmavé s aurou), jinak posunout.
 - Značky jen logem (`{ el: img }` v sestavě), nikdy názvem v textu. Jména lidí na jmenovce ano.

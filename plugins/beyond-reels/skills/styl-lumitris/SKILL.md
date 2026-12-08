@@ -168,7 +168,7 @@ Pasti: scény se skrývají přes `display` (dítě s `visibility: visible` by p
 3. Beat mapa: fráze, slova s časy, ke každé frázi obraz (doslovně, archiv, metafora, film, AI, A-roll) a událost.
 4. Banka obrazů a výřezů (`nastroje/banka.py`), AI fotky, dokumenty a okna.
 5. Plán (`nastroje/generator.py`), render 1440x1080 24 fps s posterizací, zvuk standardem Beyond (`nastroje/zvuk.py`).
-6. Revizní stránka (skill `revize`), storyboard před finálním renderem, kontrola proti tomuto skillu bod po bodu.
+6. Kontrola klíčových snímků proti tomuto skillu bod po bodu (agent `overovac`), render, hotové video (postup ve skillu `reel`).
 
 ## 8. Starý kit: co bylo špatně (AUDIT_NASE.md, v2 to řeší)
 

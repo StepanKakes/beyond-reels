@@ -19,7 +19,7 @@ Nathan reelem pro tým se zeptej, jestli převést generátor a kit na 1920x1440
    Obraz klauze: `th` = mluvčí do kamery, seznam záběrů, nebo nic (typografická karta).
 2. `zsh nastroje/vyrob.sh scenare/<nazev>.json [seed] [render]`: nástupy (`nastupy.py`), generátor (`generator.py`, styl ze SHOTLOG přes
    rozpočty a semínko), média (`priprav.py`), zvuk (`zvuk.py`), `node build.mjs <nazev>`, check, render se zvukem.
-3. Jiné semínko = jiná varianta stejného scénáře. Ke schválení dej 2 až 3 semínka jako storyboard (snímky v klíčových větách).
+3. Jiné semínko = jiná varianta stejného scénáře. Vyzkoušej 2 až 3 semínka, porovnej klíčové snímky a vyber sám nejlepší.
 4. Kit `js/nathan-kit.js` (`window.NZ`) jen staví a animuje plán, polohy textu počítá generátor z metrik písma (`nastroje/pismo.py`).
 
 ## Jazyk stylu (platí vždy)

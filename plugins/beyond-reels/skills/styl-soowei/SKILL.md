@@ -57,7 +57,7 @@ Build: `node build.mjs <nazev>` (stejný jako u Caspara: `/*SLOVA*/` a `{{T(i)}}
    přes světlé triko `tma: true`.
 3. B-rolly zkontroluj na vypálený text a cizí grafiku (Vision v `kontrola_renderu.py`) a na skok záběru uvnitř. Cizí text výřezem
    (`object-position` + `klouzani` se `zaklad`) nebo jiný záběr, titulek nikdy přes ceduli nebo nápis v záběru.
-4. Storyboard ke schválení, render, `kontrola_renderu.py`, agent `overovac`, revizní stránka.
+4. Kontrola klíčových snímků agentem `overovac`, render, `kontrola_renderu.py`, hotové video (postup ve skillu `reel`).
 
 ## Zákazy (navíc k pravidlům)
 
