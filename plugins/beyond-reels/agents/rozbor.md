@@ -15,6 +15,7 @@ Postup:
 Vrať text (žádné obrázky), s časy v sekundách:
 - katalog textových stylů, prezentace UI nebo záběrů, typy přechodů, rytmus a co dělá dojem plynulosti
 - zvuk: tempo a průběh energie hudby, efekty s časy a charakterem
+- četnost každého zařízení (kolikrát za minutu, mezery, délka, velikost) a animace textu snímek po snímku (co se hýbe, stagger, hodnoty v každém snímku, křivka)
 - 8 až 12 konkrétních technik, které jde převzít, a u každé čas, kde je v referenci vidět
 - když tě o to zadání žádá (u /novy-styl vždy): mapa rozhodování po větách přepisu, tedy čas, věta, typ věty (číslo, jméno nebo značka, tvrzení, výčet, příklad, emoce, otázka, obrat, přechod, výzva), co editor udělal (nic, titulek, zoom, punch-in, grafika a jaká, B-roll a jaký, střih, SFX) a proč asi
 

@@ -33,6 +33,10 @@ Každý agent pro jedno video zapíše do `$BR_INSPIRACE/<jmeno>/_rozbor/<id>/`:
 - `SHOTLOG.md`: každý záběr s časem od do (snímky), co je v obraze, kompozice, typografie (písmo, velikost v % výšky, barva),
   nástup a odchod (snímky, křivka, směr), přechod, zvuk (SFX, hudba, ticho).
 - `ROZBOR.md`: rytmus (délky záběrů, medián, rozptyl), podíl A-rollu, B-rollu a grafiky, opakující se zařízení s ID, barvy (vzorkované hex), zvuk.
+  **Četnost každého zařízení**: kolikrát za minutu (B-roll, zoom a punch-in, grafika, animovaný text, SFX, přechod), průměrná mezera mezi nimi,
+  jak dlouho trvá a jak velké je (zoom o kolik, B-roll přes celou plochu nebo v okně).
+- `ANIMACE.md`: každá animace textu a prvků **snímek po snímku**: co se hýbe (písmeno, slovo, řádek, celý blok), po kterých snímcích
+  jdou jednotlivé kusy za sebou (stagger), hodnoty v každém snímku (průhlednost, posun v px, měřítko, rozmazání, barva) a z nich křivka.
 - `MAPA.md` **(rozhodování)**: tabulka po větách přepisu: čas, věta, **typ věty** (číslo, jméno nebo značka, tvrzení, výčet, příklad,
   emoce, otázka, obrat, přechod, výzva), **co editor udělal** (nic, titulek, zoom, punch-in, grafika a jaká, B-roll a jaký, střih, SFX)
   a **proč asi** (jednou větou: co tím divák má pochopit nebo cítit).
@@ -44,7 +48,7 @@ Sloučí rozbory všech videí kromě odloženého:
 1. **Styl vs obsah**: co se opakuje napříč videi, je styl. Co je jen v jednom videu, je obsah toho videa a nepřebírá se
    (nebo je označené jako nejisté).
 2. **Vzhled** (změřené tokeny): barvy, písma (rozpoznané, nebo nejbližší dostupné), velikosti, kompozice a mřížka, titulky.
-3. **Pohyb**: křivky a délky nástupů a odchodů, přechody, zoomy, rytmus střihu, zvuk a jeho vazba na obraz.
+3. **Pohyb**: křivky a délky nástupů a odchodů (z `ANIMACE.md` snímek po snímku), přechody, zoomy, rytmus střihu, zvuk a jeho vazba na obraz, **četnosti** (kolikrát za minutu, mezery, velikost) jako rozpětí napříč videi.
 4. **Rozhodování**: pravidla z map s četností, třeba „číslo dostane velké počítadlo (7 z 9)“, „jméno osoby fotka se štítkem (5 z 5)“,
    „po 2 až 3 grafikách nechá mluvčího čistého aspoň 3 s“, „tvrzení bez čísla nedostane nic“. K tomu hustota (grafika za kolik sekund)
    a **principy**: proč to tak dělá, co chce, aby divák cítil. Principy musí vysvětlit pravidla, ne je opakovat.
