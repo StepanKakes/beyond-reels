@@ -8,25 +8,13 @@ Pravidla mají tři vrstvy:
 2. **Výchozí hodnoty** (tenhle soubor): náš standard, dokud styl nebo klient neřekne jinak. Postupně se rozpouští do fundamentals a stylů.
 3. **Styl** (`skills/styl-*`): jak přesně to vypadá, písmo, barvy, titulky, křivky, filtry s čísly, zvuky.
 
-Hotová témata ve fundamentals: `cutting.md` (střih, pauzy, přeřeky, sync, rytmus), `transcription.md` (přepis), `captions.md` (titulky), `motion.md` (pohyb, zoom bez poskakování), `effects.md` (efekty a filtry), `audio.md` (zvuk). Efekty obecně zakázané nejsou, co styl nepoužívá, je ve stylu.
+Hotová témata ve fundamentals: `cutting.md` (střih, pauzy, přeřeky, sync, rytmus), `transcription.md` (přepis), `captions.md` (titulky), `motion.md` (pohyb, zoom bez poskakování), `effects.md` (efekty a filtry), `audio.md` (zvuk), `image.md` (obsah obrazu). Efekty obecně zakázané nejsou, co styl nepoužívá, je ve stylu.
 
 ## Originalita a knihovna
 - Naše komponenty v knihovně jsou inspirace, ne stavebnice. Schválená = připravená k použití, ne povinná. Neschválené nejsou zakázané.
 - Každé video je originál: ke každé důležité větě nabídni víc směrů (obměna komponenty z knihovny, nová varianta inspirovaná knihovnou, vlastní nápad v našem jazyce).
 - Žádné vymyšlené koncepty, které přebalí celou pasáž do jedné metafory (story karty jako nit, telefon fanouška, nuly jako okna, účtenka). Originalita = nové obměny a kombinace našeho slovníku, ne koncepty zvenku.
 - Když uživatel vybere variantu z hotové ukázky, kopíruje se přesně (rozložení, pozadí, rytmus) a mění se jen obsah.
-
-## Obsah obrazu
-- Ilustrace je doslovná, nikdy metafora k luštění. Co je trychtýř, kresli jako trychtýř.
-- Firmy a značky jen záběrem s viditelným logem nebo logem samotným, nikdy názvem napsaným textem. Jména lidí na štítcích ano.
-- U lidí karty s jejich videi, ne výstřižky. Citace = klip, kde mluví celou dobu, střih hned po poslední větě, české titulky na černém štítku přes jeho vypálené titulky (Nathan styl: čistý klip bez překladu).
-- Žádné vymyšlené čísla, komentáře, profily ani fakta. Komentáře skutečné (yt-dlp --write-comments) se skutečnými avatary.
-- Žádné prvky, které vyskočí a už se s nimi nepracuje. Prvek zůstává a rozvíjí se.
-- Hustota až do konce, tělo nesmí polevit.
-- Webka nikdy vystřižená z pozadí. Výstřižky jen u AI fotek a cizích lidí z jejich videí.
-- Šipka ke jménu vždy zleva, hrot vedle obličeje, nikdy přes něj (obličej měř po snímcích).
-- B-rolly z `$BR_BROLLS` (KATALOG.md), čitelné, bez skoku na jiný záběr uvnitř (scdet). Grade neměnit.
-- AI fotky: jen Seedream v4 edit, 2 až 3 generace, studiový portrét od stehen nahoru na bílém, bez glow, pak BiRefNet bez pozadí.
 
 ## Zakázáno
 - Nafukování z nuly a pop s překmitem u štítků a textů (MK.stitekPop, MK.pop). Naskočení průhledností 40 > 100 % za 3 sn. nebo posunem (MK.prijezd).

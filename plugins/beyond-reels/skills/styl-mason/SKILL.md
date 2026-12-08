@@ -69,3 +69,15 @@ nastavení, slib tří věcí, body s rituálem, citace, CTA s “SLOVEM” na k
 - Titulky: šablona je dělá samy, u mluvčího nikdy přes obličej (u hlavy až od 500 a do 1420 px, pod bradou 1050).
 - Bezpečná zóna 4:3: text ne do krajních 60 px, důležité ne do horních 120 px.
 - Z originálu nepřenášet: glitch přechody, strobo, pixelový oheň, vystřiženého mluvčího.
+
+## Zvyklosti z revizí (obsah obrazu)
+Z revizí Mason reelů, platí jen pro tento styl.
+- Firmy a značky jen záběrem s viditelným logem nebo logem samotným, nikdy názvem napsaným textem. Jména lidí na štítcích ano.
+- U lidí karty s jejich videi, ne výstřižky. Citace = klip, kde mluví celou dobu, střih hned po poslední větě, české titulky na černém štítku přes jeho vypálené titulky (Nathan styl: čistý klip bez překladu).
+- Žádné vymyšlené čísla, komentáře, profily ani fakta. Komentáře skutečné (yt-dlp --write-comments) se skutečnými avatary.
+- Žádné prvky, které vyskočí a už se s nimi nepracuje. Prvek zůstává a rozvíjí se.
+- Hustota až do konce, tělo nesmí polevit.
+- Webka nikdy vystřižená z pozadí. Výstřižky jen u AI fotek a cizích lidí z jejich videí.
+- Šipka ke jménu vždy zleva, hrot vedle obličeje, nikdy přes něj (obličej měř po snímcích).
+- B-rolly z `$BR_BROLLS` (KATALOG.md), čitelné, bez skoku na jiný záběr uvnitř (scdet). Grade neměnit.
+- AI fotky: jen Seedream v4 edit, 2 až 3 generace, studiový portrét od stehen nahoru na bílém, bez glow, pak BiRefNet bez pozadí.
