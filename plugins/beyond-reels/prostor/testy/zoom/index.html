@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><title>jitter test</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face { font-family: HNB; src: url(assets/HN-Bold.ttf); font-weight: 700; }
+body { margin: 0; }
+#root { position: relative; width: 1080px; height: 1080px; overflow: hidden; background: #F4F2EE; font-family: HNB; -webkit-font-smoothing: antialiased; }
+#cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; transform-origin: 540px 540px; }
+#obri { position: absolute; left: 0; right: 0; top: 140px; text-align: center; color: #111; font-size: 110px; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+#foto { position: absolute; left: 140px; top: 360px; width: 800px; height: 450px; object-fit: cover; }
+#pas { position: absolute; left: 140px; top: 830px; width: 800px; height: 140px; background: #111; }
+#tit { position: absolute; left: 0; right: 0; top: 862px; text-align: center; color: #fff; font-size: 64px; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; text-shadow: 0 2px 22px rgba(17,17,17,.75); }
+#cara { position: absolute; left: 140px; top: 320px; width: 800px; height: 2px; background: #111; }
+/* varianta big: vše v dvojnásobné velikosti uvnitř zmenšeného obalu */
+.big #cam { width: 2160px; height: 2160px; transform-origin: 0 0; }
+.big #obri { top: 280px; font-size: 220px; } .big #foto { left: 280px; top: 720px; width: 1600px; height: 900px; }
+.big #pas { left: 280px; top: 1660px; width: 1600px; height: 280px; } .big #tit { top: 1724px; font-size: 128px; text-shadow: 0 4px 44px rgba(17,17,17,.75); }
+.big #cara { left: 280px; top: 640px; width: 1600px; height: 4px; }
+.wc #cam, .wcdpr #cam, .wcout #cam { will-change: transform; }
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1080" data-fps="30" data-duration="3"
+     data-composition-variables='[{"id":"v","type":"string","label":"varianta","default":"base"}]'>
+  <div id="cam"><div id="obri">PODNIKÁNÍ</div><div id="cara"></div><img id="foto" src="assets/foto.png"><div id="pas"></div><div id="tit">a tohle je titulek</div></div>
+</div>
+<script>
+const v = (window.__hyperframes && window.__hyperframes.getVariables ? window.__hyperframes.getVariables().v : null) || new URLSearchParams(location.search).get("v") || "base";
+document.getElementById("root").classList.add(v);
+const cam = document.getElementById("cam"), tl = gsap.timeline({ paused: true });
+const Z = 1.15, D = 3, E = "power1.inOut";
+if (v === "big") {           // obsah 2x, obal 0.5 -> 0.575, střed zoomu ve středu snímku
+  gsap.set(cam, { scale: 0.5, x: 0, y: 0, transformOrigin: "0 0" });
+  tl.to(cam, { scale: 0.5 * Z, x: -540 * (Z - 1), y: -540 * (Z - 1), duration: D, ease: E }, 0);
+} else if (v === "layout") { // negativní kontrola: zoom přes rozložení (velikost písma a rozměry)
+  const o = { s: 1 }, el = (id) => document.getElementById(id);
+  const base = { obri: [140, 150], foto: [140, 360, 800, 450], pas: [140, 830, 800, 140], tit: [862, 64], cara: [140, 320, 800, 2] };
+  const k = (a, s) => 540 + (a - 540) * s;
+  tl.to(o, { s: Z, duration: D, ease: E, onUpdate: () => { const s = o.s;
+    el("obri").style.top = k(140, s) + "px"; el("obri").style.fontSize = 110 * s + "px";
+    for (const id of ["foto", "pas", "cara"]) { const b = base[id]; Object.assign(el(id).style, { left: k(b[0], s) + "px", top: k(b[1], s) + "px", width: b[2] * s + "px", height: b[3] * s + "px" }); }
+    el("tit").style.top = k(862, s) + "px"; el("tit").style.fontSize = 64 * s + "px"; } }, 0);
+} else if (v === "out" || v === "wcout") {   // zoom ven 1.15 -> 1
+  gsap.set(cam, { scale: Z }); tl.to(cam, { scale: 1, duration: D, ease: E }, 0);
+} else {
+  const extra = { base: {}, wcdpr: {}, f2d: { force3D: false }, f3d: { force3D: true }, wc: {}, rot: { rotation: 0.01 }, dpr2: {} }[v] || {};
+  tl.to(cam, Object.assign({ scale: Z, duration: D, ease: E }, extra), 0);
+}
+tl.set({}, {}, D);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script></body></html>
