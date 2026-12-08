@@ -8,7 +8,7 @@ Pravidla mají tři vrstvy:
 2. **Výchozí hodnoty** (tenhle soubor): náš standard, dokud styl nebo klient neřekne jinak. Postupně se rozpouští do fundamentals a stylů.
 3. **Styl** (`skills/styl-*`): jak přesně to vypadá, písmo, barvy, titulky, křivky, filtry s čísly, zvuky.
 
-Hotová témata ve fundamentals: `cutting.md` (střih, pauzy, přeřeky, sync, rytmus), `transcription.md` (přepis), `captions.md` (titulky), `motion.md` (pohyb, zoom bez poskakování).
+Hotová témata ve fundamentals: `cutting.md` (střih, pauzy, přeřeky, sync, rytmus), `transcription.md` (přepis), `captions.md` (titulky), `motion.md` (pohyb, zoom bez poskakování), `effects.md` (efekty a filtry). Efekty obecně zakázané nejsou, co styl nepoužívá, je ve stylu.
 
 ## Originalita a knihovna
 - Naše komponenty v knihovně jsou inspirace, ne stavebnice. Schválená = připravená k použití, ne povinná. Neschválené nejsou zakázané.
@@ -29,7 +29,6 @@ Hotová témata ve fundamentals: `cutting.md` (střih, pauzy, přeřeky, sync, r
 - AI fotky: jen Seedream v4 edit, 2 až 3 generace, studiový portrét od stehen nahoru na bílém, bez glow, pak BiRefNet bez pozadí.
 
 ## Zakázáno
-- Záře a glow kolem karet a výřezů, glitch, stroboskop, pixelový rozpad, konfety, pastelové panáčky, mřížky avatarů, pilulky rozházené kolem, tečkované mapy s oblouky, váhy, přeškrtnutá slova.
 - Nafukování z nuly a pop s překmitem u štítků a textů (MK.stitekPop, MK.pop). Naskočení průhledností 40 > 100 % za 3 sn. nebo posunem (MK.prijezd).
 - Titulní snímek nebo shrnující grafika na konci.
 - Emoji, pomlčky, tečky na konci řádků, anglické texty v obraze (kromě citací v originále).
