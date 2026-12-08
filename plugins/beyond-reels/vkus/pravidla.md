@@ -3,6 +3,13 @@
 Sepsáno z desítek revizí reelů u Beyond. Platí bez připomínání.
 Přednost mají vlastní pravidla v `$BR_MOJE/vkus.md` a verdikty z revizí (`revize list verdikty`), když si odporují. Slovo mluvčí znamená člověka, který ve videu mluví.
 
+Pravidla mají tři vrstvy:
+1. **Fundamentals** (`fundamentals/`): platí pro každé video, styl i klienta. Co, kdy a proč, plus správnost (střih, sync, čitelnost). Přečti celé před každým reelem.
+2. **Výchozí hodnoty** (tenhle soubor): náš standard, dokud styl nebo klient neřekne jinak. Postupně se rozpouští do fundamentals a stylů.
+3. **Styl** (`skills/styl-*`): jak přesně to vypadá, písmo, barvy, titulky, křivky, filtry s čísly, zvuky.
+
+Hotová témata ve fundamentals: `cutting.md` (střih, pauzy, přeřeky, sync, rytmus).
+
 ## Originalita a knihovna
 - Naše komponenty v knihovně jsou inspirace, ne stavebnice. Schválená = připravená k použití, ne povinná. Neschválené nejsou zakázané.
 - Každé video je originál: ke každé důležité větě nabídni víc směrů (obměna komponenty z knihovny, nová varianta inspirovaná knihovnou, vlastní nápad v našem jazyce).
@@ -16,7 +23,6 @@ Přednost mají vlastní pravidla v `$BR_MOJE/vkus.md` a verdikty z revizí (`re
 - Žádné vymyšlené čísla, komentáře, profily ani fakta. Komentáře skutečné (yt-dlp --write-comments) se skutečnými avatary.
 - Žádné prvky, které vyskočí a už se s nimi nepracuje. Prvek zůstává a rozvíjí se.
 - Hustota až do konce, tělo nesmí polevit.
-- Mluvčí jen v úsecích, kdy kouká do kamery. Čtení z telefonu nebo uhnutí pohledem zakrýt B-rollem nebo grafikou, ani na pár snímků.
 - Webka nikdy vystřižená z pozadí. Výstřižky jen u AI fotek a cizích lidí z jejich videí.
 - Šipka ke jménu vždy zleva, hrot vedle obličeje, nikdy přes něj (obličej měř po snímcích).
 - B-rolly z `$BR_BROLLS` (KATALOG.md), čitelné, bez skoku na jiný záběr uvnitř (scdet). Grade neměnit.
@@ -45,12 +51,10 @@ Přednost mají vlastní pravidla v `$BR_MOJE/vkus.md` a verdikty z revizí (`re
 - Plynulé křivky z jádra (MK.KRIVKY): nástup softLand 12 sn. nebo snapSettle 11 sn. z 1,25x, odjezd accelExit 13 sn. do střihu, švih whip 7 až 8 sn. bez záblesku.
 - Nástupy krátké, bez dlouhého kmitání, po nástupu prvek stojí nebo jemně driftuje. Obří slova a čísla bodů bez driftu (MK.drift přepíše scaleY u .obri).
 - Zoomy jen plynulé po křivce, punch-in max 1,15 od horního okraje, žádné rychlé odzoomování.
-- Klid: záběr aspoň 1,7 s, scény s lidmi aspoň 2 s, bílé záblesky nejvýš 2 až 5 na video.
+- Bílé záblesky nejvýš 2 až 5 na video. Délky záběrů ve `fundamentals/cutting.md`.
 
-## Střih a zvuk
-- Hrany střihu do ticha podle průběhu hlasitosti, ne podle časů z whisperu. Po každém střihu `$PY $BR_PROSTOR/tools/kontrola_strihu.py`, dokud nehlásí 0. Splývající slova nedělit.
-- Střih po celých snímcích zdroje (25 fps), fps 30 až po spojení.
-- Text scénáře se nezkracuje vystřižením vět, délka se řeší při psaní. Citace vždy celé.
+## Zvuk
+Střih je ve `fundamentals/cutting.md`.
 - Hlas: jen čistá stopa z kamery bez filtrů, `studio_hlas.py` ve výchozím režimu (s ozvěnou `--podcast`), intro a tělo jedním během.
 - Mix `$BR_PROSTOR/tools/mix.py`: hlas -5,5 dB, hudba -24 dB RMS se sidechainem -6 dB, citace v originále, -14 LUFS, -1,5 dBTP.
 - SFX jen z `$BR_PROSTOR/sfx/zaklad`, vždy navázané na změnu v obraze (naskočí, dosedne, změní se, přesune), hluboké, ne cinkavé. Kliky na slova vypisovaná po jednom, závěrka na záběry a karty (ne na každý střih), švih na přesun. Nikdy klik3 ani dřevěný ťuk. Titulek naskočený najednou bez zvuku.

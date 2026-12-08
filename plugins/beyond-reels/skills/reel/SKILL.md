@@ -10,7 +10,7 @@ Každý příkaz v Bash začni `source ~/.config/beyond-reels/env.sh &&`. Když 
 Proměnné: `$BR_PROSTOR` (styly a nástroje pluginu), `$BR_MOJE` (složka uživatele: značka, vkus, vlastní styly), `$PY` (Python), `hf` (funkce, HyperFrames v pevné verzi),
 `revize` (funkce, lokální revizní stránka), `$BR_WHISPER` (model přepisů), `$BR_PLUGIN` (plugin).
 
-Než cokoli navrhneš, přečti `$BR_PLUGIN/vkus/pravidla.md`, `$BR_MOJE/vkus.md` a verdikty (`revize list verdikty`). Platí bez připomínání, přednost má `vkus.md` a verdikty.
+Než cokoli navrhneš, přečti `$BR_PLUGIN/vkus/pravidla.md` a všechny soubory v `$BR_PLUGIN/vkus/fundamentals/`, `$BR_MOJE/vkus.md` a verdikty (`revize list verdikty`). Platí bez připomínání, přednost má `vkus.md` a verdikty.
 Ve zvoleném stylu pak jeho skill (`styl-mason`, `styl-noske`, `styl-matt-gray`, `styl-lumitris`, `styl-nathan`, `styl-caspar`, `styl-soowei`), u vlastního stylu skill `styl-<jmeno>` z `~/.claude/skills`.
 Barvy a písma dosadí do projektu `novy_reel.sh` podle `$BR_MOJE/znacka.json`. Když žádná značka není a uživatel ještě neprošel `/beyond-reels:zacatek`, nabídni mu ho jednou větou.
 
