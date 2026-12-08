@@ -69,6 +69,7 @@ else print -P "%F{yellow}volitelné%f MatAnyone2 pro text za osobou: zsh setup.s
 
 # 5) Helvetica Neue ze systému tohoto Macu
 PL="${0:A:h:h}"
+DEV=""; git -C "$PL" rev-parse --is-inside-work-tree >/dev/null 2>&1 && DEV=1   # spuštěno z git kopie = vývojář, env.sh ukáže sem
 if [[ -f $BR/fonts/HN-Bold.ttf ]]; then ok "Helvetica Neue"
 elif (( KONTROLA )); then chybi "Helvetica Neue (vytáhne se ze systému)"
 else $BR/venv/bin/python "$PL/prostor/tools/hn_ze_systemu.py" $BR/fonts >/dev/null && ok "Helvetica Neue (vytaženo ze systému)"; fi
@@ -102,6 +103,7 @@ cat > $CFG/env.sh <<EOF
 _br_plugin() {
   [ -n "\$ZSH_VERSION" ] && setopt local_options null_glob
   local d c=""
+  [ -n "$DEV" ] && [ -f "$PL/prostor/jadro/VERZE" ] && { echo "$PL"; return; }   # vývojová kopie z gitu má přednost před cache
   for d in ~/.claude/plugins/cache/*/beyond-reels/*; do [ -f "\$d/prostor/jadro/VERZE" ] && c="\$d"; done   # nainstalovaná, nejvyšší verze
   [ -z "\$c" ] && for d in ~/.claude/plugins/marketplaces/*/plugins/beyond-reels "$PL"; do [ -z "\$c" ] && [ -f "\$d/prostor/jadro/VERZE" ] && c="\$d"; done
   echo "\$c"
