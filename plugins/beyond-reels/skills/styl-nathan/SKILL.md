@@ -5,7 +5,7 @@ description: Nathan styl reelů Beyond (podle Nathana Nazaretha) v HyperFrames: 
 
 # Styl Nathan (Beyond)
 
-Postup výroby (brief, střih, zvuk, revize) je ve skillu `reel`, tady je jazyk a stroj stylu. Nejdřív `$BR_PLUGIN/vkus/pravidla.md`.
+Postup výroby (brief, střih, zvuk, revize) je ve skillu `reel`, tady je jazyk a stroj stylu. Nejdřív `$BR_PLUGIN/vkus/pravidla.md` a `$BR_PLUGIN/vkus/fundamentals/`.
 Projekt: `$BR_PROSTOR/nathan-styl`, nový reel `zsh $BR_PLUGIN/scripts/novy_reel.sh nathan <nazev>`.
 Rozbor originálu (recepty R1 až R29, měřený pohyb): `$BR_INSPIRACE/nathan/_rozbor/DeK988mxoYq/SHOTLOG.md` a `POHYB.md`, varianty `_rozbor/varianty/`.
 

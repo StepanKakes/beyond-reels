@@ -5,7 +5,7 @@ description: Caspar styl reelů Beyond (podle Caspara Tremletta) v HyperFrames: 
 
 # Styl Caspar (Beyond)
 
-Postup výroby (brief, střih, zvuk, revize) je ve skillu `reel`, tady je jazyk a stroj stylu. Nejdřív `$BR_PLUGIN/vkus/pravidla.md`.
+Postup výroby (brief, střih, zvuk, revize) je ve skillu `reel`, tady je jazyk a stroj stylu. Nejdřív `$BR_PLUGIN/vkus/pravidla.md` a `$BR_PLUGIN/vkus/fundamentals/`.
 Projekt: `$BR_PROSTOR/caspar-styl`, nový reel `zsh $BR_PLUGIN/scripts/novy_reel.sh caspar <nazev>`.
 Gramatika a co nepřebíráme: `reference/STYL.md`. API komponent: `reference/komponenty.md`.
 Rozbor originálu po snímcích: `$BR_INSPIRACE/caspar/_rozbor/DebbKfoAPPe/SHOTLOG.md` a `ROZBOR.md` (zatím jen jeden reel, konstanty ověřit na dalších).

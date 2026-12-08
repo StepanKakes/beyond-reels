@@ -45,3 +45,7 @@ Výsledek agenta je jeho názor, ne příkaz: ověř, co je podezřelé, a rozho
 - Render a dlouhé výpočty pouštěj na pozadí. Na hotovou práci přijde upozornění, nečekej na ni smyčkou.
 - Zvuk nikdy nepřehrávej nahlas, jen měř.
 - Po uzavření tématu doporuč nové sezení nebo `/compact`, hlavně když je v kontextu hodně obrázků.
+
+## Výroba
+- Revizní stránka u každého renderu, scény kotvené na slova, storyboard ke schválení před renderem, rychlé náhledy jen změněného úseku.
+- Render jen v plné kvalitě, žádné mobilní náhledy.

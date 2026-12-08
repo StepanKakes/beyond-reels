@@ -5,7 +5,7 @@ description: SooWei styl Beyond (podle YouTube intra SooWei Goha) v HyperFrames,
 
 # Styl SooWei (Beyond, YouTube 16:9)
 
-Postup výroby (brief, střih, zvuk, revize) je ve skillu `reel`, tady je jazyk a stroj stylu. Nejdřív `$BR_PLUGIN/vkus/pravidla.md`.
+Postup výroby (brief, střih, zvuk, revize) je ve skillu `reel`, tady je jazyk a stroj stylu. Nejdřív `$BR_PLUGIN/vkus/pravidla.md` a `$BR_PLUGIN/vkus/fundamentals/`.
 Projekt: `$BR_PROSTOR/soowei-styl`, nové video `zsh $BR_PLUGIN/scripts/novy_reel.sh soowei <nazev>`.
 Gramatika a co nepřebíráme: `reference/STYL.md`. API komponent: `reference/komponenty.md`.
 Rozbor originálu po snímcích (intro 0 až 27 s, recepty SW1 až SW14): `$BR_INSPIRACE/soowei/_rozbor/GR2vYzl5n34/SHOTLOG.md` a `ROZBOR.md`.

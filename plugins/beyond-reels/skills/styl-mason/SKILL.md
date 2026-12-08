@@ -6,7 +6,7 @@ description: Mason styl reelů Beyond (podle Jacka Masona, @longevitypenguin) v 
 # Styl Mason (Beyond)
 
 Mluvíme Jackovým vizuálním jazykem o našich tématech, nekopírujeme jeho videa. Postup výroby je ve skillu `reel`,
-tady je jazyk stylu. Nejdřív `$BR_PLUGIN/vkus/pravidla.md` a kolekce `verdikty` na revizní stránce.
+tady je jazyk stylu. Nejdřív `$BR_PLUGIN/vkus/pravidla.md` a `$BR_PLUGIN/vkus/fundamentals/` a kolekce `verdikty` na revizní stránce.
 
 ## Projekt a komponenty
 
@@ -81,3 +81,32 @@ Z revizí Mason reelů, platí jen pro tento styl.
 - Šipka ke jménu vždy zleva, hrot vedle obličeje, nikdy přes něj (obličej měř po snímcích).
 - B-rolly z `$BR_BROLLS` (KATALOG.md), čitelné, bez skoku na jiný záběr uvnitř (scdet). Grade neměnit.
 - AI fotky: jen Seedream v4 edit, 2 až 3 generace, studiový portrét od stehen nahoru na bílém, bez glow, pak BiRefNet bez pozadí.
+
+## Vzhled a zvuk stylu (dřív obecné výchozí hodnoty v pravidla.md)
+
+### Nepoužívá
+- Nafukování z nuly a pop s překmitem u štítků a textů (MK.stitekPop, MK.pop). Naskočení průhledností 40 > 100 % za 3 sn. nebo posunem (MK.prijezd).
+- Titulní snímek nebo shrnující grafika na konci.
+- Emoji, pomlčky, tečky na konci řádků, anglické texty v obraze (kromě citací v originále).
+
+### Písmo a barvy
+- Hlavní písmo (výchozí Helvetica Neue Bold) vede, nikdy kurzívou. Druhé písmo (výchozí Instrument Serif) jen jako druhý hlas nebo pointa, vždy rovný řez 400 (`font-synthesis: none`), nikdy kurzíva ani umělé ztučnění.
+- Papír, tmavá, bílá a jeden akcent na věc, která v záběru znamená nejvíc. Hodnoty dává `$BR_MOJE/znacka.json` (výchozí #F4F2EE, #111, #FF0E00). Jen tokeny z kitu, žádné inline hex.
+- Obří slovo verzálkami přes skoro celou šířku, roztažené na výšku, na střed nebo za osobou.
+- CTA slovo vždy v uvozovkách obou nahoře: “START”.
+
+### Titulky
+- Generují se samy ze zarovnaných slov (BN.titulkyZeSlov) po 1 až 3 slovech, max 20 znaků, zlom na interpunkci, snímek před slovem.
+- Bílé Helvetica Bold s jemným stínem přes záběry, tmavé se světlou aurou na papíře. Stejná pozice, velikost i styl. Bez podkladu, bez obrysu, bez verzálek.
+- Tmavé nikdy přes tmavou plochu, bílé nikdy přes bílé triko (posuň rozložení).
+
+### Pohyb
+- Plynulé křivky z jádra (MK.KRIVKY): nástup softLand 12 sn. nebo snapSettle 11 sn. z 1,25x, odjezd accelExit 13 sn. do střihu, švih whip 7 až 8 sn. bez záblesku.
+- Nástupy krátké, bez dlouhého kmitání, po nástupu prvek stojí nebo jemně driftuje. Obří slova a čísla bodů bez driftu (MK.drift přepíše scaleY u .obri).
+- Zoomy jen plynulé po křivce, punch-in max 1,15 od horního okraje, žádné rychlé odzoomování.
+- Bílé záblesky nejvýš 2 až 5 na video.
+
+### Zvuk
+- Hlas: `studio_hlas.py` ve výchozím režimu (s ozvěnou `--podcast`). Postup zpracování ve `fundamentals/audio.md`.
+- Mix `$BR_PROSTOR/tools/mix.py`: hlas -5,5 dB, hudba -24 dB RMS se sidechainem -6 dB, citace v originále, -14 LUFS, -1,5 dBTP.
+- SFX jen z `$BR_PROSTOR/sfx/zaklad`, vždy navázané na změnu v obraze (naskočí, dosedne, změní se, přesune), hluboké, ne cinkavé. Kliky na slova vypisovaná po jednom, závěrka na záběry a karty (ne na každý střih), švih na přesun. Nikdy klik3 ani dřevěný ťuk. Titulek naskočený najednou bez zvuku.

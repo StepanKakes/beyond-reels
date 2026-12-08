@@ -5,47 +5,13 @@ Přednost mají vlastní pravidla v `$BR_MOJE/vkus.md` a verdikty z revizí (`re
 
 Pravidla mají tři vrstvy:
 1. **Fundamentals** (`fundamentals/`): platí pro každé video, styl i klienta. Co, kdy a proč, plus správnost (střih, sync, čitelnost). Přečti celé před každým reelem.
-2. **Výchozí hodnoty** (tenhle soubor): náš standard, dokud styl nebo klient neřekne jinak. Postupně se rozpouští do fundamentals a stylů.
+2. **Tenhle soubor**: rozcestník a pravidla kreativity, která čekají na vlastní téma.
 3. **Styl** (`skills/styl-*`): jak přesně to vypadá, písmo, barvy, titulky, křivky, filtry s čísly, zvuky.
 
 Hotová témata ve fundamentals: `cutting.md` (střih, pauzy, přeřeky, sync, rytmus), `transcription.md` (přepis), `captions.md` (titulky), `motion.md` (pohyb, zoom bez poskakování), `effects.md` (efekty a filtry), `audio.md` (zvuk), `image.md` (obsah obrazu). Efekty obecně zakázané nejsou, co styl nepoužívá, je ve stylu.
 
-## Originalita a knihovna
+## Originalita a knihovna (čeká na téma kreativita)
 - Naše komponenty v knihovně jsou inspirace, ne stavebnice. Schválená = připravená k použití, ne povinná. Neschválené nejsou zakázané.
 - Každé video je originál: ke každé důležité větě nabídni víc směrů (obměna komponenty z knihovny, nová varianta inspirovaná knihovnou, vlastní nápad v našem jazyce).
 - Žádné vymyšlené koncepty, které přebalí celou pasáž do jedné metafory (story karty jako nit, telefon fanouška, nuly jako okna, účtenka). Originalita = nové obměny a kombinace našeho slovníku, ne koncepty zvenku.
 - Když uživatel vybere variantu z hotové ukázky, kopíruje se přesně (rozložení, pozadí, rytmus) a mění se jen obsah.
-
-## Zakázáno
-- Nafukování z nuly a pop s překmitem u štítků a textů (MK.stitekPop, MK.pop). Naskočení průhledností 40 > 100 % za 3 sn. nebo posunem (MK.prijezd).
-- Titulní snímek nebo shrnující grafika na konci.
-- Emoji, pomlčky, tečky na konci řádků, anglické texty v obraze (kromě citací v originále).
-
-## Písmo a barvy
-- Hlavní písmo (výchozí Helvetica Neue Bold) vede, nikdy kurzívou. Druhé písmo (výchozí Instrument Serif) jen jako druhý hlas nebo pointa, vždy rovný řez 400 (`font-synthesis: none`), nikdy kurzíva ani umělé ztučnění.
-- Papír, tmavá, bílá a jeden akcent na věc, která v záběru znamená nejvíc. Hodnoty dává `$BR_MOJE/znacka.json` (výchozí #F4F2EE, #111, #FF0E00). Jen tokeny z kitu, žádné inline hex.
-- Obří slovo verzálkami přes skoro celou šířku, roztažené na výšku, na střed nebo za osobou.
-- CTA slovo vždy v uvozovkách obou nahoře: “START”.
-
-## Titulky
-Co platí vždy, je ve `fundamentals/captions.md`. Tady výchozí vzhled.
-- Generují se samy ze zarovnaných slov (BN.titulkyZeSlov) po 1 až 3 slovech, max 20 znaků, zlom na interpunkci, snímek před slovem.
-- Bílé Helvetica Bold s jemným stínem přes záběry, tmavé se světlou aurou na papíře. Stejná pozice, velikost i styl. Bez podkladu, bez obrysu, bez verzálek.
-- Tmavé nikdy přes tmavou plochu, bílé nikdy přes bílé triko (posuň rozložení).
-
-## Pohyb
-- Plynulé křivky z jádra (MK.KRIVKY): nástup softLand 12 sn. nebo snapSettle 11 sn. z 1,25x, odjezd accelExit 13 sn. do střihu, švih whip 7 až 8 sn. bez záblesku.
-- Nástupy krátké, bez dlouhého kmitání, po nástupu prvek stojí nebo jemně driftuje. Obří slova a čísla bodů bez driftu (MK.drift přepíše scaleY u .obri).
-- Zoomy jen plynulé po křivce, punch-in max 1,15 od horního okraje, žádné rychlé odzoomování.
-- Bílé záblesky nejvýš 2 až 5 na video. Délky záběrů ve `fundamentals/cutting.md`.
-
-## Zvuk
-Střih je ve `fundamentals/cutting.md`.
-- Hlas: `studio_hlas.py` ve výchozím režimu (s ozvěnou `--podcast`). Postup zpracování ve `fundamentals/audio.md`.
-- Mix `$BR_PROSTOR/tools/mix.py`: hlas -5,5 dB, hudba -24 dB RMS se sidechainem -6 dB, citace v originále, -14 LUFS, -1,5 dBTP.
-- SFX jen z `$BR_PROSTOR/sfx/zaklad`, vždy navázané na změnu v obraze (naskočí, dosedne, změní se, přesune), hluboké, ne cinkavé. Kliky na slova vypisovaná po jednom, závěrka na záběry a karty (ne na každý střih), švih na přesun. Nikdy klik3 ani dřevěný ťuk. Titulek naskočený najednou bez zvuku.
-- Nikdy nepřehrávat zvuk nahlas na Macu (afplay, say).
-
-## Výroba
-- Revizní stránka u každého renderu, scény kotvené na slova, storyboard ke schválení před renderem, rychlé náhledy jen změněného úseku.
-- Render jen v plné kvalitě, žádné mobilní náhledy.
