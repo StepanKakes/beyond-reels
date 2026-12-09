@@ -19,4 +19,4 @@ Vrať text (žádné obrázky), s časy v sekundách:
 - 8 až 12 konkrétních technik, které jde převzít, a u každé čas, kde je v referenci vidět
 - když tě o to zadání žádá (u /novy-styl vždy): mapa rozhodování po větách přepisu, tedy čas, věta, typ věty (číslo, jméno nebo značka, tvrzení, výčet, příklad, emoce, otázka, obrat, přechod, výzva), co editor udělal (nic, titulek, zoom, punch-in, grafika a jaká, B-roll a jaký, střih, SFX) a proč asi
 
-Přebírá se řemeslo, ne příběh ani hook. Nic nevytvářej a neměň.
+Přebírá se řemeslo, ne příběh ani hook. Neměň video ani nic mimo složku rozboru, do které tě zadání pošle zapsat (u /novy-styl SHOTLOG, ROZBOR, ANIMACE a MAPA).

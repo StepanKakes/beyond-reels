@@ -54,16 +54,20 @@ Sloučí rozbory všech videí kromě odloženého:
    a **principy**: proč to tak dělá, co chce, aby divák cítil. Principy musí vysvětlit pravidla, ne je opakovat.
 5. **Co tvůrce nikdy nedělá** (jen to, co jde doložit ze všech videí).
 
-Styl se učí věrně. Barvy a písma klienta se přes něj kladou zvlášť (`$BR_MOJE/znacka.json`, `novy_reel.sh`), do gramatiky se nemíchají.
+Když se styl tvůrce bije s `vkus/fundamentals/` (třeba titulky kratší než 13 snímků, záběry kratší než 1,7 s), platí fundamentals:
+zapiš rozpor do `STYL.md` a jak ho kit řeší (slévání slov, delší punch-in). Originál ve 9:16 nebo 16:9 se do formátu reelu převádí
+poměrem k výšce snímku (velikosti textu v % výšky, pozice podle bezpečné zóny). Styl se učí věrně. Barvy a písma klienta se přes něj kladou zvlášť (`$BR_MOJE/znacka.json`, `novy_reel.sh`), do gramatiky se nemíchají.
 
 ## 5. Test pochopení (předpověď)
 
-Agent, který zná jen `STYL.md` (ne rozbory), dostane přepis odloženého videa a předpoví po větách, co by tvůrce udělal
+Odložené video rozeber stejně jako ostatní (krok 3), ale až PO předpovědi a nikomu ho před testem neukazuj. Agent, který zná jen `STYL.md` (ne rozbory), dostane přepis odloženého videa a předpoví po větách, co by tvůrce udělal
 (stejné sloupce jako `MAPA.md`). Pak se předpověď porovná s rozborem skutečného videa (při 2 videích: naučit z jednoho, předpovědět
 druhé, a obráceně). Zapiš do `STYL.md`:
 - **shoda** v procentech zvlášť pro „kde se něco děje“ (věta dostane grafiku, zoom nebo střih, ano a ne) a pro „co to je“ (typ zásahu),
 - kde se předpověď spletla a proč.
-Pod 70 % u „kde se něco děje“ doplň pravidla nebo principy podle chyb a test zopakuj (nejvýš dvakrát). Výsledek ukaž uživateli jedním odstavcem.
+Shoda „co to je“ = shoda hlavní kategorie zásahu (titulek, zoom nebo punch-in, grafika, B-roll, střih, SFX) u vět, kde se zásah opravdu stal.
+Pod 70 % u „kde se něco děje“ doplň pravidla nebo principy podle chyb a test zopakuj (nejvýš dvakrát). Opakovaný test na stejném videu už není slepý:
+do `STYL.md` zapiš výsledek prvního kola jako hlavní číslo a další kola jen pro informaci. Výsledek ukaž uživateli jedním odstavcem.
 
 ## 6. Kit na sdíleném jádře
 
