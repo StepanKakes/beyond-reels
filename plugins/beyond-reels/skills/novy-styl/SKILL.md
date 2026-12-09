@@ -40,7 +40,12 @@ Každý agent pro jedno video zapíše do `$BR_INSPIRACE/<jmeno>/_rozbor/<id>/`:
 - `MAPA.md` **(rozhodování)**: tabulka po větách přepisu: čas, věta, **typ věty** (číslo, jméno nebo značka, tvrzení, výčet, příklad,
   emoce, otázka, obrat, přechod, výzva), **co editor udělal** (nic, titulek, zoom, punch-in, grafika a jaká, B-roll a jaký, střih, SFX)
   a **proč asi** (jednou větou: co tím divák má pochopit nebo cítit).
-Snímky vybírat ffmpegem, měřit čísla, ne odhadovat. Do hlavního kontextu jen souhrn.
+- `TITULKY.md` **(samostatný agent, titulky jsou to první, co divák pozná)**: všechny snímky v nativním fps z 3 úseků po 2 až 3 s
+  na každé video, pás titulků. Pro každou výměnu změřit na pixelech alfu, šířku inku, polohu a ostrost hran po snímcích: kolik slov
+  je naráz, jestli je nástup (fade, posun, měřítko, flicker) a u kterých slov, délku držení (medián), velikost vůči výšce snímku i hlavě
+  mluvčího, baseline, tracking, stín (jas okolí písma proti pozadí). „Tvrdá výměna bez animace“ smí do rozboru jen doložená alfou 1 v prvním snímku.
+- **Grade A-rollu změřit** (průměr RGB, medián a p99 jasu na 5 snímcích), ne popsat slovy.
+Snímky vybírat ffmpegem, měřit čísla skriptem, ne odhadovat od oka. Do hlavního kontextu jen souhrn.
 
 ## 4. Gramatika stylu (`$BR_INSPIRACE/<jmeno>/_rozbor/STYL.md`)
 
@@ -54,8 +59,9 @@ Sloučí rozbory všech videí kromě odloženého:
    a **principy**: proč to tak dělá, co chce, aby divák cítil. Principy musí vysvětlit pravidla, ne je opakovat.
 5. **Co tvůrce nikdy nedělá** (jen to, co jde doložit ze všech videí).
 
-Když se styl tvůrce bije s `vkus/fundamentals/` (třeba titulky kratší než 13 snímků, záběry kratší než 1,7 s), platí fundamentals:
-zapiš rozpor do `STYL.md` a jak ho kit řeší (slévání slov, delší punch-in). Originál ve 9:16 nebo 16:9 se do formátu reelu převádí
+Když se styl tvůrce bije s `vkus/fundamentals/`, **vzhled a tempo tvůrce mají přednost** (titulek po jednom slově i na 6 snímků,
+jeho velikosti, bez stínu). Fundamentals platí dál pro chyby: useknutá slova, text přes obličej nebo okraj, prázdné snímky, nečitelnost.
+Slévání slov kvůli minimu 13 snímků udělalo z Noskeho titulků „divně celé“ bloky (9.12.2026), proto se nedělá. Rozpor zapiš do `STYL.md`. Originál ve 9:16 nebo 16:9 se do formátu reelu převádí
 poměrem k výšce snímku (velikosti textu v % výšky, pozice podle bezpečné zóny). Styl se učí věrně. Barvy a písma klienta se přes něj kladou zvlášť (`$BR_MOJE/znacka.json`, `novy_reel.sh`), do gramatiky se nemíchají.
 
 ## 5. Test pochopení (předpověď)
@@ -77,13 +83,19 @@ Projekt `$BR_STYLY/<jmeno>-styl/` (struktura jako `$BR_PROSTOR/nathan-styl`: `js
 - každá komponenta s komentářem: co dělá, kdy ji styl použije (odkaz na pravidlo z `STYL.md`), parametry, pasti
 - showcase `src/komponenty.html` se všemi komponentami za sebou (pro knihovnu)
 
-## 7. Ukázka
+## 7. Ukázka a iterace do shody
 
-1. Ukázkový reel 15 až 30 s na záběru uživatele (zeptej se na video) jedním průchodem podle skillu `reel` s novým stylem.
-   Obsah musí být jiný než u tvůrce, právě tím se ověří, že styl jde přenést.
-2. Nahrát na revizní stránku (skill `revize`) ukázku i showcase. Komponenty vyříznout do knihovny (`tools/knihovna/klipy.py`,
-   kolekce `komponenty` se stylem `<jmeno>`). Tady se styl teprve definuje, proto komentáře uživatele vítáme.
-3. Opravy podle komentářů zapiš do gramatiky, ne jen do ukázky.
+1. **Záběr ve stejném žánru jako tvůrce.** Talking head do kamery = náš talking head do kamery s podobným světlem a výřezem, ne
+   záběr z jiného reelu (Greg s mikrofonem a pohledem dolů se na Noskeho nehodil). Zeptej se na video, nebo vyber z
+   `~/Documents/beyond-reely/*/assets/media/aroll*.mp4` a ukaž snímek. Obsah má být jiný než u tvůrce, tím se ověří přenos.
+   Zapečené zoomy a střihy z jiného stylu nejdřív srovnej na jeden výřez. Grade A-rollu dorovnej na změřené hodnoty originálu.
+2. Ukázka 30 až 45 s jedním průchodem podle skillu `reel`, pak **srovnávací video** originál vlevo, naše vpravo:
+   `zsh $BR_PROSTOR/tools/vedle.sh <originál.mp4> renders/<nazev>-vN-final.mp4 renders/vedle-vN.mp4 0 0 <délka>`.
+3. Agent `beyond-reels:overovac` porovná obojí po snímcích na pixelech (titulky, nástupy, karty, okna, grade, chyby) a vrátí rozdíly
+   podle vlivu s hodnotami a odhad shody. Oprav **v kitu a CSS**, ne jen v ukázce, a opakuj. Konec, až je odhad aspoň 90 % a zbylé
+   rozdíly jsou jen dané člověkem, místností, formátem nebo jazykem. Noske: 65, 82, 88 % za tři kola.
+4. Teprve pak na revizní stránku (skill `revize`) ukázku, srovnávací video i showcase. Komponenty vyříznout do knihovny
+   (`tools/knihovna/klipy.py`, kolekce `komponenty` se stylem `<jmeno>`). Opravy podle komentářů zapiš do gramatiky i kitu.
 
 ## 8. Nový skill
 

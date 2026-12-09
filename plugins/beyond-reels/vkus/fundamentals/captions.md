@@ -4,7 +4,7 @@ Jen to, co platí v každém stylu. Barva, písmo, velikost, počet slov, pozice
 
 1. **Titulek nastoupí 1 snímek před začátkem slova ve waveformu**, ne před časem z přepisu. [dohoda]
    - Proč: oko čte o chlup dřív, než ucho slyší. Čas z přepisu bývá o desítky ms vedle.
-2. **Titulek je vidět aspoň 13 snímků.** Kratší kus se spojí se sousedem ve větě, nikdy se nezahodí. [revize]
+2. **Titulek je vidět aspoň 13 snímků**, pokud styl nemá změřené jinak (styl naučený z tvůrce má přednost, Noske drží jedno slovo 6 snímků). Kratší kus se spojí se sousedem ve větě, nikdy se nezahodí. [revize]
    - Kontrola: žádný viditelný titulek kratší než 13 snímků v datech titulků.
 3. **Titulky jsou celé.** Slovo vypadne jen tehdy, když je ve stejnou chvíli velké v obraze (počítadlo, obří slovo, štítek). Logo ani malý popisek se nepočítá. [revize]
    - Kontrola: každé slovo přepisu mimo takové úseky je v nějakém titulku.
