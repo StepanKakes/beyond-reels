@@ -62,35 +62,19 @@ Porovná se s rozborem skutečného videa. Práh: stavba a háček správně, �
 
 Výsledek všech bran se zapíše do `bible/ZKOUSKY.md` a zůstane jako **zkušebna**: každá další změna stylu nebo kitu se na ní znovu zkusí (brány 2 až 4 automaticky). Když skóre klesne, změna se vrací.
 
-## 5. Výroba videa: editorská smyčka
+## 5. Výroba videa: jeden průchod z dobře připraveného stylu
 
-```
-přepis ─► 1. porozumění ─► 2. háček ─► 3. tři sestavení ─► 4. soudce ─► 5. výběr ─► 6. stavba ─► 7. kontroly ─► 8. učení
-```
+Rozhodnutí 9.12.2026: těžiště je v učení stylu, ne ve výrobě. Uživatel zadá třeba 5 reelů a nic nevybírá. Kvalitu nese Bible, ne varianty.
 
-1. **Porozumění (Opus, hlavní vlákno).** Přepis na beaty: háček, slib, kontext, důkaz, obrat, pointa, výzva. U každého beatu záměr pro diváka (co má pochopit nebo cítit) a kde hrozí odchod. Z toho cílová křivka hustoty podle gramatiky stylu.
-2. **Háček zvlášť.** Háček rozhoduje, jestli se zbytek vůbec dívá, proto má vlastní krok. Z gramatiky se vezmou stavby háčků tvůrce, k nim nejbližší případy, a vznikne 5 až 8 variant (který text, který tah, co se ukáže v prvních 0,5 s). Soudce je seřadí, dva nejlepší jdou dál.
-3. **Tři sestavení (3 agenti souběžně, Opus).** Každý dostane beaty, oba háčky, Bibli a jiné zadání:
-   - **věrné**: jak by to udělal tvůrce, nejpravděpodobnější tahy
-   - **vlastní**: v gramatice stylu, ale jiné kombinace tahů a jiné tempo
-   - **odvážné**: jeden nový tah v jazyce stylu na nejsilnějším místě
-   Každé sestavení = časová osa po větách (tah, proč, načasování) a 6 až 10 klíčových snímků přes `hf snapshot`. Bez renderu.
-4. **Soudce (jiný agent, Opus).** Zná Bibli, hodnoticí kritéria a případy, nezná úvahy autorů. Porovná sestavení po dvojicích a podle kritérií: drží styl, háček zastaví, každý zásah stojí na větě, hustota odpovídá stylu, nic se neopakuje do únavy, nic se nebije s fundamentals. Vrátí pořadí a slabá místa vítěze.
-5. **Výběr.** Když uživatel chce vybírat, dostane tři storyboardy vedle sebe na revizní stránce a vybere (minuta práce). Jinak vezme vítěze soudce a slabá místa se opraví.
-6. **Stavba.** Jako dnes, ale jen z tahů a komponent, které prošly branou 2. Nový tah z „odvážné“ verze se před renderem postaví zvlášť a krátce ověří.
-7. **Kontroly.** Ověřovací smyčky (probereme zvlášť). Navrhuju dvě vrstvy: rychlá na chyby (dnešní měření, sekundy až minuty) a stylová (hustota a tahy proti statistice Bible, jednou na render).
-8. **Učení.** Každá oprava od uživatele se zařadí do vrstvy, kam patří (token, tah, pravidlo, případ), a přidá se do zkušebny jako případ. Výběr ze tří sestavení se také zapíše: které vyhrálo a proč, tím se časem ladí soudce na vkus uživatele.
+1. **Porozumění.** Přepis na beaty (háček, kontext, důkaz, obrat, pointa, výzva) a cílová hustota podle gramatiky stylu.
+2. **Sestavení z tahů.** Ke každému beatu se vytáhnou nejbližší případy z Bible a použije se tah, který tvůrce v takové situaci dělá. Háček podle staveb háčků stylu.
+3. **Varianty jen uvnitř a jen podle náročnosti stylu.** U jednoduchého stylu žádné. U náročného si agent sám udělá 2 až 3 háčky a soudce (jiný agent) vybere. Uživatel to nevidí.
+4. **Stavba, kontroly, render.** Jen z tahů ověřených branou 2.
+5. **Učení.** Oprava od uživatele se zařadí do Bible (token, tah, pravidlo, případ) a přidá do zkušebny.
 
-## 6. Jak velký vliv má uživatel
+## 6. Kde má uživatel vliv
 
-Upřímně: velký a na začátku rozhodující, potom klesá.
-
-- **Výběr referencí** má největší vliv ze všeho. Co je ve 3 až 5 videích, to je styl. Špatný výběr (různé editory, různá období tvůrce) nezachrání žádná architektura. Doporučení: 5 videí, stejné období, různá témata.
-- **Brána 5 (vkus)** se dělá jednou na styl, asi 20 minut, a určuje, jestli soudce hodnotí správně. Bez ní model posuzuje model a oba sdílí stejný slepý úhel. Strojový soudce spolehlivě pozná porušení pravidel a chyby, ale na „je to dobré, nebo jen správné“ potřebuje lidskou kalibraci.
-- **Výběr ze tří storyboardů** stojí minutu a dává nejvíc kvality za čas, protože lidský výběr z hotových variant je mnohem přesnější než lidské zadání předem.
-- **Opravy** jsou palivo učení. První 2 až 3 reely ve stylu jich bude víc, pak by měly mizet. Když nemizí, je chyba v učení, ne v uživateli.
-
-Odhadem: u prvního reelu nového stylu dělá uživatel třetinu až polovinu výsledné kvality, po 5 reelech ve stylu už spíš jen výběr variant. Cíl je, aby uživatel vybíral, ne opravoval.
+Jen při učení stylu: výběr referencí (5 videí, stejné období, různá témata) a jednou brána vkusu. Při výrobě reelů jen opravy, které mají časem mizet.
 
 ## 7. Modely a náklady
 
@@ -106,6 +90,6 @@ Tři sestavení a soudce zdvojnásobí cenu plánování, ale plánování je zl
 
 1. **Bible pro Noskeho** z existujících rozborů (`noske2`, `noske3`, `noske4`): tahy, gramatika se stavbami háčků, případy. Háček z `noske4-hacek` je první ověřený tah.
 2. **Zkušebna**: brány 3 a 4 jako skript s agenty, na 2 odložených Noskeho videích. Změří, kde dnes jsme.
-3. **Editorská smyčka** v `reel` (kroky 1 až 5) na reelu 2: tři storyboardy háčku i celku, soudce, výběr.
+3. `reel` předělat na sestavení z tahů a případů Bible, ověřit na reelu 2.
 4. Podle výsledku úprava `novy-styl` na pět bran a převod ostatních stylů (Mason, Matt Gray, Lumitris, Nathan, Caspar, SooWei) do Bible.
 5. Ověřovací smyčky: projít, co dnes měří, a doplnit stylovou vrstvu.
