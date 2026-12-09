@@ -5,7 +5,7 @@ Sdílené jádro `$BR_PROSTOR/jadro` (do projektu ho dá `tools/jadro.sh`, verze
 - `js/beyond-nove.js` = `window.BN`, originální komponenty pro Beyond (viz `nove.md`) a realistické UI: `igProfil` (Android IG 1:1), `igDesktop` (tmavý web IG s počítadlem), `ytKarta` (YouTube watch page 1:1), `pisRealne` (psaní s kurzorem), `vyber` (modrý výběr textu), `lcd` (obal UI jako displej), `imBubliny`, `igMrizka`, `titulkyZeSlov` (titulky ze zarovnaných slov), `maskaZaPostavou` (text za lidmi)
 - `js/elaine-kit.js` = `window.EK` + `elaine-kit.css`: béžová deska, slovo z rozmazání, karta s číslem bodu, push-in skupiny, titulky na hrudi, zelené karty 1 2 3, skluz pásu
 - `pripadovka-kit.css` (boxy, okno prohlížeče, značky; JS z PK se už nepoužívá, viz konec souboru)
-- `nastroje/postfx.py` + `fx/*.json` v reelech: radiální blur, záře, fisheye po renderu, viz `efekty.md`
+- `$BR_PROSTOR/tools/postfx.py` + `fx/*.json` v reelech: radiální blur, záře, fisheye po renderu, viz `efekty.md`
 - `mason-kit.css` = vzhled přes proměnné `--mk-*` (téma Beyond z `beyond-kit.css`), `tema-jack.css` v jack-styl je téma repliky, do Beyond videí nikdy
 - starší `beyond-kit.js` (`BK`) v jádře není, zůstává jen v jack-styl pro staré ukázky C a D
 

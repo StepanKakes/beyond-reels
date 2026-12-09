@@ -6,7 +6,7 @@ Pořád zakázané: strobo, glitch přechody, pixelový oheň, rotoscope Timovy 
 ## Jak se dělají
 
 CSS radiální blur ani fisheye neumí, proto běží **po renderu** jako adjustment vrstvy v AE:
-`$BR_MATANYONE_PY nastroje/postfx.py render-raw.mp4 fx/<kompozice>.json vystup.mp4`
+`$BR_MATANYONE_PY $BR_PROSTOR/tools/postfx.py render-raw.mp4 fx/<kompozice>.json vystup.mp4`
 - plán efektů je JSON vedle kompozice (`fx/*.json`), časy v sekundách, parametry číslo nebo klíče `[[t, v], ...]` (`{"k": [...], "ease": "out"}` pro dojezd)
 - `oblast: [x, y, w, h]` + `mekkost` omezí efekt na kus obrazu (záře jen na UI kartě)
 - ve Studiu efekty nejsou vidět, kontroluj až výstup postfx; render se jmenuje `*-raw.mp4`, finál bez přípony
