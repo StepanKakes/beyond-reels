@@ -48,6 +48,10 @@ Každé pravidlo má důvod a kontrolu. Značka **[revize]** = ověřeno v reviz
     - Kontrola: po renderu rozdíly sousedních snímků (průměrný absolutní rozdíl v šedi na 128x96 > 35 = střih), vypsat záběry kratší než 6 snímků. Stejně zkontrolovat samotný klip na použité délce. Nástroj v pluginu zatím chybí.
 12. **Záběr drží aspoň 1,7 s, scéna s lidmi aspoň 2 s.** [revize]
     - Proč: kratší záběr divák nestihne přečíst a video působí neklidně.
+13. **Vložka jde na střih: B-roll, karta, grafika přes celý obraz i punch-in začínají a končí přesně na střihu A-rollu, nikdy pár snímků vedle.** [revize, noske4 9. 12.]
+    - Proč: střih A-rollu a 2 až 3 snímky po něm nástup vložky vypadají jako dva rychlé střihy za sebou, nepřirozeně. Editor vložku plácne společně se střihem.
+    - Jak: hranice vložky se plánuje podle slov, pak se přichytí na nejbližší střih A-rollu do 0,4 s. Když střih poblíž není, vložka sama střih zakrývá a A-roll se střihne pod ní, ne vedle ní. Titulky dál podle slov.
+    - Kontrola: střihy A-rollu ze scene score (`ffmpeg -vf "select='gte(scene,0)',metadata=print:key=lavfi.scene_score"`, nad 0,03 = střih), vypsat každou hranici vložky, která je od střihu 1 až 12 snímků. Musí být 0.
 
 ## Patří do stylu, ne sem
 
