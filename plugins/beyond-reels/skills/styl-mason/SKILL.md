@@ -107,6 +107,6 @@ Z revizí Mason reelů, platí jen pro tento styl.
 - Bílé záblesky nejvýš 2 až 5 na video.
 
 ### Zvuk
-- Hlas: `studio_hlas.py` ve výchozím režimu (s ozvěnou `--podcast`). Postup zpracování ve `fundamentals/audio.md`.
+- Hlas: `studio_hlas.py --podcast`. Postup zpracování ve `fundamentals/audio.md`.
 - Mix `$BR_PROSTOR/tools/mix.py`: hlas -5,5 dB, hudba -24 dB RMS se sidechainem -6 dB, citace v originále, -14 LUFS, -1,5 dBTP.
 - SFX jen z `$BR_PROSTOR/sfx/zaklad`, vždy navázané na změnu v obraze (naskočí, dosedne, změní se, přesune), hluboké, ne cinkavé. Kliky na slova vypisovaná po jednom, závěrka na záběry a karty (ne na každý střih), švih na přesun. Nikdy klik3 ani dřevěný ťuk. Titulek naskočený najednou bez zvuku.

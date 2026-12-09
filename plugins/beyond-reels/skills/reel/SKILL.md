@@ -44,8 +44,8 @@ a sdíleným jádrem kitů, `tools/jadro.sh --stav` ukáže verze). Brief ulož 
 2. Scénář: vyber nejlepší pokusy, ticho a přemýšlení pryč. Délku řeš výběrem, nikdy vystřižením vět ze středu myšlenky. Citace celé.
 3. Hlas celé nahrávky zpracuj HNED, před střihem (`vkus/fundamentals/audio.md`): čistá stopa celého zdroje `zdroj/zdroj_hlas48.wav`
    (PCM přímo ze zdroje, 48 kHz mono, bez filtrů), pak `$PY $BR_PROSTOR/tools/studio-hlas/studio_hlas.py zdroj/zdroj_hlas48.wav zdroj/zdroj_studio.wav`
-   (s ozvěnou místnosti `--podcast`).
-4. Střih: `zdroj/kusy.json` = [{od, do, zdroj}] v sekundách zdroje. Hrany na celé snímky zdroje do nejtiššího místa,
+   s přepínačem `--podcast` (ozvěna místnosti, výchozí volba pro talking head).
+4. Střih: `zdroj/kusy.json` = `[{"text": "...", "kusy": [[od, do], ...]}]` v sekundách zdroje (formát, který čte `kontrola_strihu.py`). Hrany na celé snímky zdroje do nejtiššího místa,
    pak `$PY $BR_PROSTOR/tools/kontrola_strihu.py zdroj/zdroj_studio.wav zdroj/kusy.json` (na zpracovaném hlasu, ne syrovém), opakuj, dokud nehlásí 0 podezřelých hran.
    Pohled do kamery změř, neodhaduj (`kontrola_pohledu.py`, viz `vkus/fundamentals/cutting.md` bod 10): úseky mimo kameru se pokryjí B-rollem nebo grafikou.
 5. Z kusů vyřízni obraz `assets/media/aroll.mp4` (reel 1920x1440, YouTube 1920x1080 nebo 4:3 zdroj ořezaný v kompozici `object-fit: cover`; fps 30 až po spojení)

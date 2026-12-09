@@ -38,7 +38,8 @@ Každé pravidlo má důvod a kontrolu. Značka **[revize]** = ověřeno v reviz
    - Proč: vystřižené věty rozbily smysl (Heaton v12, vrácení všeho zpátky).
 10. **Mluvčí je vidět jen tam, kde kouká do kamery.** Čtení z telefonu nebo uhnutí pohledem zakrýt B-rollem nebo grafikou, ani na pár snímků ho nenechat. [revize]
     - Měřit, ne odhadovat z pár snímků: `$PY $BR_PROSTOR/tools/kontrola_pohledu.py assets/media/aroll.mp4 zdroj/pohled` najde odvrácenou hlavu
-      a vyrobí mřížky výřezů očí po 0,5 s. Ty posoudí agent `overovac` (uhnutí jen očima natočení hlavy nepozná). [revize, greg-auto 9. 12.]
+      a vyrobí mřížky výřezů očí po 0,5 s. Ty posoudí agent `overovac` (uhnutí jen očima natočení hlavy nepozná).
+      Kolem každé hrany, kde se mluvčí vrací do obrazu, pusť nástroj znovu s krokem 0,1 s (třetí argument): overovac otočení hlavy občas splete s mrknutím. [revize, greg-auto 9. 12.]
 
 ## Rytmus
 
