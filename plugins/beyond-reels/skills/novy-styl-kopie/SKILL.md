@@ -75,7 +75,11 @@ Výstupy:
 
 ### 6 Ukázka na našem záběru
 
-- formát podle zadání (4:3 1920 x 1440 30 fps, ořez A-rollu), slova z whisperu hotového hlasu
+- formát podle zadání (4:3 1920 x 1440 30 fps, ořez A-rollu)
+- časy slov jen z nuceného zarovnání: přepis whisperem, pak `python $BR_PROSTOR/tools/zarovnej.py hlas.wav text.txt slova.json` (přesnost 20 až 40 ms); časy z whisperu ujíždějí až o 0,7 s a titulky pak nesedí na řeč (noske4 v1)
+- titulky generuj ze slov skriptem, nikdy ručně opsané časy: každé slovo od svého začátku do dalšího, spojuj jen jednopísmenná slova s dalším (a, s, z, v, i, u, k, o) jako originál spojuje of an a up to; slučování dvou až tří slov do jednoho titulku zpomalí výměny pod tempo tvůrce a působí líně
+- hranice střihů a karet dávej na začátek prvního slova další části ze zarovnání
+- vložka, která v originálu nese konkrétní materiál (okno se starými videi tvůrce), patří do ukázky jen se skutečným materiálem stejného významu; bez něj A-roll, nikdy náš obličej v cizí roli
 - použij pravidla ze STYL.md: háček, první vložka po 8 až 13 s, 2 až 4 vložky, punch-in na jedné větě, limetka na klíčové slovo
 - na šířku jsou titulky větší než na výšku (noske4: řádek 2,2x vyšší na 16:9)
 - ověření přes agenta `overovac`: titulky čitelné, nic přes obličej, časování slov k hlasu, plochy bez skoků barvy
