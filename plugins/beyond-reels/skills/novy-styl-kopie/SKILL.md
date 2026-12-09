@@ -80,6 +80,7 @@ Výstupy:
 - před renderem reelu dej vedle sebe snímek originálu, kopie a reelu ve stejné fázi každé komponenty (háček, karta, punch-in) a porovnej poměry; co se liší, je chyba reelu, ne volba
 - ověřovací agent dostává originál vedle reelu a vrací rozdíly v číslech; nesoudí vkus. Když řekne, že efekt z originálu „vypadá jako šmouha“, efekt nesahej, rozhoduje originál a Štěpán (noske4: celkový stín přesunutý do písmen = dvě kola navíc)
 - stín a měkkost přenášej tak, jak jsou v originálu (celková skvrna, ne text-shadow ani obrys na písmenech); revize noske4 v `inspirace-reels/noske4/REVIZE.md`
+- měkkost hrany textu z reference nekopíruj 1:1: je to z velké části komprese IG a zvětšení; v ostrém renderu dej jen lehké změkčení (noske4 v9 vypadala rozmazaně)
 
 - formát podle zadání (4:3 1920 x 1440 30 fps, ořez A-rollu)
 - časy slov jen z nuceného zarovnání: přepis whisperem, pak `python $BR_PROSTOR/tools/zarovnej.py hlas.wav text.txt slova.json` (přesnost 20 až 40 ms); časy z whisperu ujíždějí až o 0,7 s a titulky pak nesedí na řeč (noske4 v1)
