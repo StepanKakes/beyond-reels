@@ -65,6 +65,7 @@ Výstupy:
 - render HyperFrames ztmaví plochy o 2 až 3 úrovně a vložené video o další 3, 4:2:0 dá 2,4 až 3 na pixel. Plochy v kopii kompenzuj, v kitu nech návrhovou hodnotu a zapiš obojí
 - při výměně čísel vznikne rozmazání pohybem, které CSS samo neudělá
 - fit okna může narazit na meze; pak použij geometrii sousedního klipu a změř, kolik to stojí
+- SSIM a IoU textu neodhalí efekty, které text jen ztmaví. Po každém kole porovnej jas uvnitř tahů písmen originálu a kopie po osminách výšky a rozdíl originálu a podkladu bez textu v pásech kolem textu. Takhle se v noske4 až v reelu našel stín pod poznámkou (horní hrana velkého slova 252 -> 151), který kopie A neměla
 
 ### 5 Dokumentace a kit
 
@@ -74,6 +75,9 @@ Výstupy:
 - písma bez češtiny vyměň za nejbližší s plnou češtinou se stejnou výškou verzálek
 
 ### 6 Ukázka na našem záběru
+
+- reel se skládá z komponent kopie, ne z nového odhadu: každé volání v reelu je volání z kopie se stejnými parametry, přepočtenými poměrem k velikosti hlavního prvku (poznámka nad velkým slovem: výška, odsazení, velikost, naklonění, stín). Žádné hodnoty od oka
+- před renderem reelu dej vedle sebe snímek originálu, kopie a reelu ve stejné fázi každé komponenty (háček, karta, punch-in) a porovnej poměry; co se liší, je chyba reelu, ne volba
 
 - formát podle zadání (4:3 1920 x 1440 30 fps, ořez A-rollu)
 - časy slov jen z nuceného zarovnání: přepis whisperem, pak `python $BR_PROSTOR/tools/zarovnej.py hlas.wav text.txt slova.json` (přesnost 20 až 40 ms); časy z whisperu ujíždějí až o 0,7 s a titulky pak nesedí na řeč (noske4 v1)
